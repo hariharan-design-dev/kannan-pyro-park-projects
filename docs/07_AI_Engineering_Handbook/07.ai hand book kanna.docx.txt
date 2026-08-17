@@ -1,0 +1,825 @@
+07 — AI ENGINEERING HANDBOOK
+Kanna Fire Works — V1.0
+Purpose: Controlled AI-assisted development using Google Antigravity.
+1. CORE PRINCIPLE
+The AI must follow this hierarchy:
+01_PRD
+   ↓
+02_TRD
+   ↓
+03_UI_UX_DESIGN
+   ↓
+04_APPLICATION_FLOW
+   ↓
+05_DATABASE_SCHEMA
+   ↓
+06_DEVELOPMENT_ROADMAP
+   ↓
+07_AI_ENGINEERING_HANDBOOK
+   ↓
+ACTUAL CODE
+These documents are the source of truth.
+The AI must not replace documented decisions with its own assumptions.
+2. GOLDEN RULE
+Do not invent. Do not assume. Do not redesign. Do not silently change requirements.
+If something is not specified:
+Unknown
+   ↓
+Do not invent
+   ↓
+Flag it
+   ↓
+Use the smallest safe implementation only when possible
+3. DOCUMENT-FIRST DEVELOPMENT
+Before modifying code, Antigravity must inspect the relevant documentation.
+For example:
+Product work
+Read:
+01_PRD
+02_TRD
+03_UI_UX_DESIGN
+05_DATABASE_SCHEMA
+06_DEVELOPMENT_ROADMAP
+Request workflow
+Read:
+01_PRD
+02_TRD
+04_APPLICATION_FLOW
+05_DATABASE_SCHEMA
+06_DEVELOPMENT_ROADMAP
+UI implementation
+Read:
+03_UI_UX_DESIGN
+04_APPLICATION_FLOW
+4. NEVER BUILD THE ENTIRE PROJECT AT ONCE
+Antigravity must work in controlled phases.
+ONE MODULE
+   ↓
+IMPLEMENT
+   ↓
+TEST
+   ↓
+VERIFY
+   ↓
+COMMIT
+   ↓
+NEXT MODULE
+Never:
+"Build everything"
+5. BEFORE EVERY TASK
+Antigravity must internally establish:
+Current phase
+Current feature
+Relevant documentation
+Relevant database tables
+Relevant APIs
+Relevant UI reference
+Dependencies
+Acceptance criteria
+Only then should implementation begin.
+6. UI REFERENCE IS AUTHORITATIVE
+🔥 This is extremely important for Kanna.
+Whenever we provide a designed screen:
+The approved design is the visual source of truth.
+Do not redesign it.
+Do not "improve" it automatically.
+Do not replace it with a generic component library appearance.
+7. SCREEN → CODE PROTOCOL
+Every screen must follow:
+DESIGNED SCREEN
+      ↓
+VISUAL ANALYSIS
+      ↓
+LAYOUT STRUCTURE
+      ↓
+COMPONENT IDENTIFICATION
+      ↓
+IMPLEMENT UI
+      ↓
+CONNECT REAL DATA
+      ↓
+COMPARE AGAINST DESIGN
+      ↓
+CORRECT
+      ↓
+RESPONSIVE CHECK
+      ↓
+APPROVE
+8. VISUAL ANALYSIS BEFORE CODING
+Before implementing a screen, identify:
+Page dimensions
+Header
+Navigation
+Content hierarchy
+Sections
+Cards
+Buttons
+Inputs
+Images
+Typography
+Spacing
+Alignment
+Borders
+Radius
+Shadows
+Icons
+Responsive behaviour
+Do not immediately start writing JSX/HTML after seeing an image.
+9. DESIGN FIDELITY RULE
+The implementation should match:
+Layout
+Spacing
+Typography
+Hierarchy
+Card proportions
+Button proportions
+Border radius
+Image placement
+Image aspect ratio
+Navigation
+Section order
+The goal is:
+Designed UI → Production UI
+Not:
+Designed UI → AI interpretation → Different UI.
+10. OUR SHAPE LANGUAGE
+Throughout Kanna:
+Cards:
+20–30% rounded treatment
+Buttons:
+20–30% rounded treatment
+Avoid unnecessarily sharp edges.
+But also avoid making everything a pill.
+❌ square
+❌ excessive pill shapes
+✅ controlled rounded geometry
+11. DESIGN LANGUAGE
+Maintain the established visual direction:
+Premium
+Elegant
+Editorial
+Clean
+Brand-focused
+Cinematic where appropriate
+Avoid:
+❌ Generic SaaS UI
+❌ Purple AI aesthetic
+❌ Glassmorphism
+❌ Neumorphism
+❌ Excessive gradients
+❌ Random decorative elements
+❌ Overly symmetrical AI-generated layouts
+12. DO NOT INVENT UI
+If the reference contains:
+4 cards
+do not generate:
+6 cards
+If the reference has:
+2 buttons
+don't add:
+"Learn More"
+"View Details"
+"Contact Us"
+unless required by the documented requirements.
+13. CONTENT RULE
+Don't invent business content.
+For example, don't create fake:
+Phone numbers
+Addresses
+Product specifications
+Prices
+Offers
+Social media links
+Company statistics
+Customer testimonials
+Use:
+database data
+approved content
+provided assets
+If actual content isn't available:
+Use a clearly marked placeholder
+—not fake business information.
+14. PRODUCT DATA RULE
+Products must be database-driven.
+Never hardcode:
+Product name
+Price
+Stock
+Description
+Images
+Category
+Availability
+Correct:
+Database
+   ↓
+API
+   ↓
+Frontend
+15. PRODUCT IMAGE RULE
+Products support multiple images.
+Antigravity must not assume:
+exactly 4 images
+Instead:
+product_images[]
+must be rendered dynamically.
+The UI should gracefully handle:
+1 image
+2 images
+4 images
+10 images
+where appropriate.
+16. PRICE RULE
+Prices must come from the database.
+Admin changes:
+₹500 → ₹650
+Customer UI must automatically reflect the current price.
+No frontend price constants.
+17. REQUEST PRICE SNAPSHOT RULE
+When a request is created:
+Product current price
+        ↓
+Request Item
+        ↓
+unit_price_snapshot
+Historical requests must not change because a product price changes later.
+18. MINIMUM REQUEST RULE
+Default minimum:
+₹3,000
+But it must be configurable.
+Never write:
+if(total < 3000)
+as the only business rule.
+Instead:
+site_settings
+      ↓
+minimum_request_amount
+      ↓
+Backend validation
+19. STOCK RULE
+Stock must not decrease when a customer merely adds a product to the request list.
+Correct:
+Add to List
+    ↓
+No stock reduction
+Request Submitted
+    ↓
+No stock reduction
+Admin Confirms
+    ↓
+Stock reduction
+20. STOCK TRANSACTION RULE
+Confirmation must be atomic.
+BEGIN
+ ↓
+Check stock
+ ↓
+Deduct stock
+ ↓
+Confirm request
+ ↓
+Create history
+ ↓
+Create notification
+ ↓
+COMMIT
+If anything fails:
+ROLLBACK
+21. AUTHENTICATION RULE
+Customer
+Approved customer authentication methods must be respected.
+Admin
+Admin uses:
+Username
++
+Password
+No Google login should be introduced into the admin system unless explicitly requested later.
+22. PASSWORD SECURITY
+Never store:
+password
+Store:
+password_hash
+Use an established secure password hashing mechanism.
+Never expose passwords through:
+API responses
+logs
+database queries
+frontend state
+23. AUTHORIZATION RULE
+Authentication answers:
+Who are you?
+Authorization answers:
+What are you allowed to do?
+Customer:
+Own profile
+Own requests
+Own notifications
+Admin:
+Products
+Requests
+Customers
+Inventory
+Settings
+Customer must never gain admin access merely by manipulating URLs or requests.
+24. API SECURITY
+Never trust frontend data.
+For example:
+Frontend says:
+total = ₹5000
+Backend should calculate:
+product price × quantity
+itself.
+Similarly validate:
+product ID
+quantity
+stock
+request ownership
+status transitions
+permissions
+on the server.
+25. REQUEST STATUS RULE
+Only approved statuses:
+REQUEST_RECEIVED
+IN_DISCUSSION
+CONFIRMED
+COMPLETED
+CANCELLED
+Don't invent:
+PROCESSING
+PACKED
+SHIPPED
+DELIVERED
+unless the project requirements change.
+26. STATUS HISTORY
+Every meaningful status change must create a history record.
+Example:
+REQUEST_RECEIVED
+       ↓
+IN_DISCUSSION
+Store:
+old status
+new status
+admin
+timestamp
+optional note
+27. NOTIFICATION RULE
+V1 only needs:
+Admin
+NEW_REQUEST
+Customer
+REQUEST_STATUS_UPDATED
+Don't build a huge notification framework unnecessarily.
+28. DATABASE RULES
+Antigravity must follow:
+05_DATABASE_SCHEMA
+Do not casually:
+rename tables
+remove columns
+change relationships
+create duplicate tables
+If a schema change is genuinely required:
+STOP
+ ↓
+Explain reason
+ ↓
+Document change
+ ↓
+Update schema
+ ↓
+Then implement
+29. DESTRUCTIVE OPERATIONS
+Be careful with:
+DROP TABLE
+DELETE DATABASE
+DELETE MIGRATION
+DELETE PRODUCTION DATA
+Never execute destructive database operations automatically in production.
+30. PRODUCT DELETION
+Prefer:
+is_active = false
+instead of destructive deletion.
+Why?
+Because old customer requests may reference historical products.
+31. API DESIGN RULE
+APIs should represent business actions, not random database manipulation.
+Good:
+Create Request
+Confirm Request
+Update Request Status
+Create Product
+Update Product
+Avoid exposing dangerous generic operations unnecessarily.
+32. ERROR HANDLING
+Every important operation needs:
+Success
+Loading
+Empty
+Error
+For example:
+Products
+Loading products...
+No products available
+Unable to load products
+Products loaded
+Never leave the user staring at a blank screen.
+33. USER-FACING ERRORS
+Don't expose technical errors like:
+SQLSTATE[23505]
+PrismaClientKnownRequestError
+ECONNREFUSED
+Instead:
+Something went wrong.
+Please try again.
+Technical details belong in secure logs.
+34. LOADING STATES
+Use appropriate loading states:
+Page loading
+Product loading
+Image loading
+Request submission
+Status update
+Image upload
+Prevent duplicate submissions where necessary.
+35. FORM VALIDATION
+Validate on:
+Frontend
++
+Backend
+Frontend:
+Fast feedback
+Backend:
+Actual security/business validation
+Frontend validation must never be treated as security.
+36. CUSTOMER REQUEST PROTECTION
+When creating a request:
+Verify authenticated user
+Verify product exists
+Verify product active
+Verify quantity valid
+Verify stock available
+Calculate prices server-side
+Calculate total server-side
+Check minimum amount
+Create request transactionally
+37. ADMIN STATUS PROTECTION
+When admin changes status:
+Verify admin session
+Verify request exists
+Verify allowed transition
+Update status
+Create history
+Notify customer
+38. RESPONSIVE DESIGN RULE
+Every approved screen must be checked on:
+Desktop
+Tablet
+Mobile
+Do not simply shrink the desktop design.
+The hierarchy must remain intentional.
+39. IMAGE RULE
+Use the actual approved image assets whenever available.
+Do not substitute:
+random stock image
+AI-generated image
+different product image
+different aspect ratio
+unless explicitly instructed.
+40. IMAGE ASPECT RATIO
+Respect the designed image proportions.
+If the design specifies:
+Product gallery
+Hero image
+Card image
+Banner
+maintain those visual ratios.
+Don't stretch images.
+Use appropriate:
+object-fit
+aspect-ratio
+responsive sizing
+41. COMPONENT REUSE
+Build reusable components where the UI actually repeats.
+Examples:
+Button
+Input
+Card
+ProductCard
+ProductGallery
+StatusBadge
+Modal
+Toast
+But don't abstract everything prematurely.
+42. COMPONENT RULE
+Avoid:
+One giant component containing the entire application
+Also avoid:
+200 tiny meaningless components
+Use practical boundaries based on responsibility.
+43. CODE QUALITY
+Code must be:
+Readable
+Typed
+Modular
+Maintainable
+Consistent
+Avoid:
+any
+unnecessary duplication
+dead code
+unused imports
+temporary hacks
+hardcoded business logic
+44. TYPESCRIPT RULE
+If the project uses TypeScript:
+Prefer explicit types
+Avoid unnecessary:
+any
+API responses and database models should have clear types.
+45. ENVIRONMENT VARIABLES
+Secrets must never be committed.
+Examples:
+DATABASE_URL
+AUTH_SECRET
+API_KEYS
+STORAGE_KEYS
+Use:
+.env.local
+and maintain:
+.env.example
+with placeholders.
+46. NO SECRETS IN FRONTEND
+Never expose private credentials through client-side code.
+Anything sensitive must stay server-side.
+47. LOGGING
+Logs should help debugging without leaking sensitive data.
+Never log:
+passwords
+tokens
+session secrets
+private credentials
+48. AI HALLUCINATION PROTECTION
+If Antigravity doesn't know something:
+❌ Wrong
+Invent an answer.
+❌ Wrong
+Create a new feature.
+❌ Wrong
+Change existing business logic.
+✅ Correct
+State:
+"This requirement is not defined in the project documentation."
+Then use the safest documented behaviour.
+49. REQUIREMENT CONFLICT PROTOCOL
+If two documents conflict:
+STOP
+ ↓
+Identify conflict
+ ↓
+Show exact conflict
+ ↓
+Do not silently choose
+ ↓
+Use the latest approved project decision
+The developer/user makes the final decision.
+50. NO SILENT SCOPE CREEP
+If Antigravity notices:
+"We could add coupons here."
+Don't add it.
+If:
+"A payment gateway might be useful."
+Don't add it.
+If:
+"We could create delivery tracking."
+Don't add it.
+The scope is:
+V1 requirements only.
+51. V1 FEATURES — LOCKED
+Customer
+├── Landing
+├── Authentication
+├── Products
+├── Search
+├── Filter
+├── Sort
+├── Product Details
+├── Product Gallery
+├── Request List
+├── Request Submission
+├── My Requests
+├── Request Details
+├── Notifications
+└── Account
+Admin
+├── Login
+├── Dashboard
+├── Products
+├── Add Product
+├── Edit Product
+├── Images
+├── Inventory
+├── Requests
+├── Customers
+├── Settings
+├── Banners
+├── Offers
+├── Notifications
+├── Contact & Social
+└── Account
+52. V1 FEATURES — NOT INCLUDED
+❌ Online payment
+❌ OTP authentication
+❌ Separate Categories page
+❌ Complex chat
+❌ Delivery tracking
+❌ Coupon engine
+❌ Loyalty system
+❌ Advanced analytics
+❌ Multi-level admin permissions
+Future features become V2.
+53. GIT RULE
+Every stable milestone should be committed.
+Example:
+feat: initialize application
+feat: implement database schema
+feat: implement authentication
+feat: implement admin dashboard
+feat: implement product management
+feat: implement customer products
+feat: implement request workflow
+feat: implement notifications
+feat: implement settings
+fix: inventory confirmation transaction
+fix: request status validation
+Avoid:
+finalfinal2
+newversion
+latest
+working
+test123
+54. CHECKPOINT RULE
+After each major module:
+Implementation
+      ↓
+Lint
+      ↓
+Type check
+      ↓
+Build
+      ↓
+Functional test
+      ↓
+UI comparison
+      ↓
+Git commit
+Only then continue.
+55. UI APPROVAL GATE
+Before marking a screen complete:
+Reference Screenshot
+        ↓
+Implemented Screenshot
+        ↓
+Side-by-side comparison
+        ↓
+Fix
+        ↓
+Repeat
+Check:
+Header
+Spacing
+Typography
+Cards
+Buttons
+Images
+Alignment
+Section heights
+Responsive behaviour
+56. SCREEN COMPLETION CHECKLIST
+☐ Correct page
+☐ Correct navigation
+☐ Correct content
+☐ Correct layout
+☐ Correct typography
+☐ Correct spacing
+☐ Correct radius
+☐ Correct images
+☐ Real data connected
+☐ Loading state
+☐ Empty state
+☐ Error state
+☐ Form validation
+☐ Responsive
+☐ Accessibility basics
+☐ Tested
+☐ Compared against reference
+57. ACCESSIBILITY BASELINE
+Implement:
+Semantic HTML
+Keyboard navigation
+Visible focus
+Accessible labels
+Alt text
+Readable contrast
+Form error messaging
+Don't sacrifice usability just to visually copy a design.
+58. PERFORMANCE BASELINE
+Avoid unnecessary:
+Large bundles
+Unoptimized images
+Repeated API calls
+Unnecessary database queries
+Use appropriate:
+Image optimization
+Lazy loading
+Pagination where necessary
+Caching where appropriate
+But don't prematurely optimize without evidence.
+59. PRODUCTION SAFETY RULE
+Never let AI casually execute:
+Production database deletion
+Production migration destruction
+Credential replacement
+DNS changes
+Domain transfer
+without explicit human-controlled execution.
+60. DEPLOYMENT RULE
+Before production:
+Development
+   ↓
+Testing
+   ↓
+Production build
+   ↓
+Environment verification
+   ↓
+Database migration
+   ↓
+Deployment
+   ↓
+Domain
+   ↓
+Smoke test
+61. FINAL SMOKE TEST
+After deployment:
+Landing works
+Login works
+Register works
+Products load
+Product details load
+Request submission works
+Admin login works
+Admin sees request
+Admin changes status
+Customer receives update
+Stock updates after confirmation
+Settings changes reflect correctly
+Mobile UI works
+HTTPS works
+62. ANTIGRAVITY TASK FORMAT
+From now on, our prompts to Antigravity should follow this structure:
+PROJECT:
+Kanna Fire Works
+CURRENT PHASE:
+[Phase number]
+TASK:
+[One specific task]
+READ FIRST:
+[List relevant documents]
+UI REFERENCE:
+[Specific approved screen]
+BUSINESS RULES:
+[Relevant rules]
+DATABASE:
+[Relevant tables]
+API:
+[Relevant endpoints]
+DO NOT:
+[List prohibited changes]
+ACCEPTANCE CRITERIA:
+[Exact expected result]
+VALIDATION:
+[How to test]
+STOP CONDITION:
+Do not continue into the next feature after completing this task.
+63. MASTER ANTIGRAVITY INSTRUCTION
+This should be included in the project context:
+You are developing the Kanna Fire Works V1 application.
+The project documentation is the source of truth.
+Before implementing any feature, read the relevant project documentation and understand the existing architecture.
+Do not invent requirements.
+Do not silently change business logic.
+Do not redesign approved UI.
+Do not hardcode dynamic business data.
+Do not introduce unapproved features.
+Do not modify unrelated modules.
+Do not skip validation or testing.
+Build incrementally, one controlled module at a time.
+For every UI screen, use the approved design reference as the visual source of truth. Match its layout, hierarchy, spacing, typography, component proportions, image placement, border radius, and responsive behaviour as closely as practical.
+For every business operation, validate on the server.
+Prices, stock, product information, request totals, settings and other dynamic business data must come from the database.
+Stock must only decrease after an administrator confirms a request.
+Historical request prices must be preserved through price snapshots.
+Customer and admin access must remain separated.
+If a requirement is unclear, missing or contradictory, do not invent a solution silently. Identify the issue and follow the documented requirement hierarchy.
+Complete the current task, verify it, and stop. Do not automatically continue to unrelated features.
+64. FINAL DEVELOPMENT COMMANDMENT
+This is the one I want us to remember throughout the entire project:
+AI writes the code.Our documentation controls the code.Our approved UI controls the visual output.The database controls the data.Business rules control the behaviour.Testing controls whether it is finished.

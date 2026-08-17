@@ -1,0 +1,1007 @@
+04 — APPLICATION FLOW
+Kanna Fire Works — V1.0
+Document: Application Flow Specification
+Version: 1.0
+Status: Approved
+Purpose: Define navigation, user actions, system responses and business flows
+Development Tool: Google Antigravity
+1. CORE APPLICATION PRINCIPLE
+Kanna is not a normal online payment ecommerce website.
+The actual business flow is:
+Customer discovers products
+        ↓
+Customer selects products
+        ↓
+Customer creates Request List
+        ↓
+Customer submits request
+        ↓
+Admin receives request
+        ↓
+Admin verifies request
+        ↓
+Admin contacts customer
+        ↓
+Admin updates request status
+        ↓
+Customer sees updated status
+        ↓
+Offline purchase / delivery process
+The uploaded project flow reference also describes the request as non-payment and says the team will contact the customer.
+2. HIGH-LEVEL CUSTOMER FLOW
+LANDING PAGE
+      ↓
+LOGIN / REGISTER
+      ↓
+PRODUCTS
+      ↓
+SEARCH / FILTER / SORT
+      ↓
+PRODUCT DETAILS
+      ↓
+ADD TO LIST
+      ↓
+REQUEST LIST
+      ↓
+SUBMIT REQUEST
+      ↓
+REQUEST SUCCESS
+      ↓
+MY REQUESTS
+      ↓
+REQUEST DETAILS
+      ↓
+STATUS UPDATES
+3. LANDING PAGE FLOW
+Entry
+User opens
+www.kannanpyropark.in
+        ↓
+Landing Page
+Available actions
+Explore Products
+Login / Register
+Contact
+About / Why Kanna
+Explore Products
+Explore Products
+       ↓
+Products Page
+Login
+Login
+ ↓
+Customer Login
+ ↓
+Successful authentication
+ ↓
+Products Page
+The Products page is the main post-login product showcase.
+4. CUSTOMER AUTHENTICATION FLOW
+Login
+Login Page
+   ↓
+Enter mobile number
+   ↓
+Enter password
+   ↓
+Submit
+   ↓
+Validate credentials
+If valid
+Authentication successful
+        ↓
+Create customer session
+        ↓
+Redirect → Products
+If invalid
+Authentication failed
+        ↓
+Show inline error
+        ↓
+Remain on Login
+5. GOOGLE LOGIN
+Google login remains available for customers according to the approved customer authentication direction.
+Login
+ ↓
+Continue with Google
+ ↓
+Google authentication
+ ↓
+Authentication success
+ ↓
+Create / identify customer account
+ ↓
+Products
+Admin does not use Google login.
+6. CUSTOMER REGISTRATION
+Register
+   ↓
+Name
+   ↓
+Mobile Number
+   ↓
+Full Address
+   ↓
+Password
+   ↓
+Confirm / validate
+   ↓
+Create Account
+Successful
+Account created
+      ↓
+Authenticate customer
+      ↓
+Products
+Failed
+Validation error
+      ↓
+Highlight relevant field
+      ↓
+Customer corrects information
+The uploaded UI reference confirms the customer registration screen and the name/phone/password-oriented form.
+7. PRODUCTS PAGE FLOW
+After customer login:
+Products Page
+This is the main discovery screen.
+The customer can:
+Search
+Filter
+Sort
+Browse Products
+Open Product
+8. SEARCH FLOW
+Search is inside Products.
+Products
+   ↓
+Search field
+   ↓
+Enter product name / relevant keyword
+   ↓
+System filters results
+   ↓
+Matching products displayed
+If no match:
+No products found
+      ↓
+Show empty state
+      ↓
+Clear Search
+There is no separate Search page.
+9. FILTER FLOW
+Products
+   ↓
+Open Filters
+   ↓
+Select filter
+   ↓
+Apply
+   ↓
+Products update
+Multiple filters can be combined.
+Example:
+Category
++
+Price
++
+Availability
+The final product UI reference includes search, filters, sorting and product cards.
+10. SORT FLOW
+Products
+   ↓
+Sort
+   ↓
+Select option
+   ↓
+Product list reordered
+Sort does not navigate to another page.
+11. PRODUCT DETAILS FLOW
+Products
+   ↓
+Click Product Card
+   ↓
+Product Details
+Product Details loads:
+Product Images
+Product Name
+Price
+Availability
+Description
+Specifications
+Quantity
+The product-details reference includes a gallery, product information, quantity selector and Add to List action.
+12. PRODUCT IMAGE GALLERY FLOW
+Product Details
+      ↓
+Main Image
+      ↓
+Click Thumbnail
+      ↓
+Main Image changes
+The product can have multiple images:
+Image 1
+Image 2
+Image 3
+Image 4
+...
+The number is not hardcoded.
+Admin controls the images.
+13. ADD TO LIST FLOW
+Product Details
+      ↓
+Select Quantity
+      ↓
+Add to List
+      ↓
+Validate stock
+If available
+Add item to Request List
+      ↓
+Update quantity
+      ↓
+Show success feedback
+If unavailable
+Do not add
+      ↓
+Show unavailable / out-of-stock message
+14. REQUEST LIST FLOW
+Request List is effectively the cart-like selection interface, but it is not a checkout/payment cart.
+Product
+   ↓
+Add to List
+   ↓
+Request List
+Customer can:
+Increase quantity
+Decrease quantity
+Remove product
+Clear list
+Submit request
+Continue shopping
+15. QUANTITY FLOW
+Quantity +
+      ↓
+Check available stock
+      ↓
+If valid → increase
+If invalid → show stock limit
+For decrement:
+Quantity -
+      ↓
+If quantity > 1
+      ↓
+Decrease quantity
+If the customer wants to remove the product:
+Remove
+ ↓
+Item removed
+16. REQUEST TOTAL FLOW
+System calculates:
+Item subtotal
+=
+Current Product Price × Quantity
+Then:
+Request Total
+=
+Σ all item subtotals
+The customer sees an estimated total.
+Important:
+This is not a final payment amount.
+Admin may confirm the actual price during the offline communication process.
+17. MINIMUM REQUEST VALUE
+The current minimum request value is:
+₹3,000
+The customer cannot submit below this threshold.
+Total < ₹3,000
+       ↓
+Submit Request disabled / blocked
+       ↓
+Show:
+"Minimum request value is ₹3,000"
+Important technical rule
+The ₹3,000 value must come from configuration/database.
+❌ Hardcode in frontend
+✅ Read from backend settings
+Therefore the admin can change it later.
+18. REQUEST SUBMISSION
+Once:
+Customer logged in
++
+Request List has items
++
+Total ≥ configured minimum
+the customer can:
+Submit Request
+19. REQUEST VALIDATION
+Before creating the request:
+Check authentication
+        ↓
+Check list is not empty
+        ↓
+Check minimum request value
+        ↓
+Check product availability
+        ↓
+Check valid quantities
+        ↓
+Create Request
+If any validation fails:
+Request not created
+       ↓
+Show appropriate error
+20. REQUEST CREATION
+Once successful:
+Create unique Request ID
+        ↓
+Store customer
+        ↓
+Store requested products
+        ↓
+Store quantities
+        ↓
+Store estimated total
+        ↓
+Store request date/time
+        ↓
+Set initial status
+        ↓
+Notify admin
+Example:
+#KPP1025
+The Request ID becomes the permanent identifier for that request.
+21. INITIAL REQUEST STATUS
+New request starts as:
+Request Received
+Flow:
+Submit Request
+      ↓
+Request Received
+The uploaded request examples use statuses such as Request Received, In Discussion, Confirmed and Completed.
+22. REQUEST SUCCESS FLOW
+Request successfully created
+       ↓
+Success Page
+Display:
+Request Submitted!
+Request ID: #KPP1025
+Our team will contact you soon
+to confirm your request.
+Actions:
+View My Requests
+Continue Shopping
+The approved success-screen reference contains the request confirmation and navigation back to My Requests.
+23. MY REQUESTS FLOW
+Customer Account
+      ↓
+My Requests
+Show request cards.
+Each card:
+Request ID
+Date
+Number of Items
+Estimated Total
+Status
+View Details
+The approved reference uses exactly this compact card-oriented approach.
+24. REQUEST DETAILS FLOW
+My Requests
+      ↓
+View Details
+      ↓
+Request Details
+Display:
+Request ID
+Status
+Request Date
+Products
+Quantities
+Price
+Estimated Total
+Request note
+25. CUSTOMER REQUEST STATUS FLOW
+The operational status flow is:
+REQUEST RECEIVED
+       ↓
+IN DISCUSSION
+       ↓
+CONFIRMED
+       ↓
+COMPLETED
+Potential cancellation:
+REQUEST RECEIVED / IN DISCUSSION / CONFIRMED
+       ↓
+CANCELLED
+The exact allowed transitions are controlled by admin/business rules.
+26. WHAT EACH STATUS MEANS
+01 — Request Received
+Customer submitted the request.
+Customer → submitted
+Admin → has not completed verification
+02 — In Discussion
+Admin has started reviewing/contacting the customer.
+Admin
+ ↓
+Checks request
+ ↓
+Contacts customer
+ ↓
+Discusses availability / price / delivery
+03 — Confirmed
+Admin has confirmed the request with the customer.
+This is the important inventory trigger.
+Confirmed
+    ↓
+Reduce stock
+04 — Completed
+The request/purchase process has been completed according to the business workflow.
+05 — Cancelled
+The request will not proceed.
+If stock had already been reduced because it was confirmed, stock should be restored according to the business rule.
+27. ADMIN LOGIN FLOW
+Admin enters:
+Username
+Password
+Then:
+Submit
+ ↓
+Validate admin credentials
+Valid
+Admin Session
+ ↓
+Dashboard
+Invalid
+Error
+ ↓
+Remain on Admin Login
+Admin authentication is separate from customer authentication.
+28. ADMIN DASHBOARD FLOW
+Admin Login
+      ↓
+Dashboard
+Dashboard provides:
+Total Requests
+New Requests
+Confirmed
+Completed
+Recent Requests
+Product statistics
+Inventory statistics
+The approved admin dashboard reference uses metric cards and Recent Requests.
+29. ADMIN PRODUCT FLOW
+Dashboard
+   ↓
+Products
+Admin can:
+Search
+Add Product
+View Product
+Edit Product
+Delete Product
+The approved Products screen contains search, Add Product and product-management table actions.
+30. ADD PRODUCT FLOW
+Products
+   ↓
+Add Product
+   ↓
+Enter product information
+   ↓
+Upload product images
+   ↓
+Save
+Required data includes:
+Product Name
+Category
+Description
+Specifications
+Price
+Stock
+Multiple Images
+Status
+31. EDIT PRODUCT FLOW
+Products
+   ↓
+Select Product
+   ↓
+Edit
+   ↓
+Modify information
+   ↓
+Save Changes
+Changes should immediately become the current product data used by the customer-facing website.
+32. PRICE UPDATE FLOW
+This is important because prices can change seasonally.
+Admin
+ ↓
+Edit Product
+ ↓
+Change Price
+ ↓
+Save
+ ↓
+Database updated
+ ↓
+Customer sees new price
+No frontend hardcoded prices.
+33. MULTIPLE IMAGE ADMIN FLOW
+Edit Product
+      ↓
+Product Gallery
+      ↓
+Upload
+Delete
+Replace
+Reorder
+Set Primary
+      ↓
+Save
+Customer Product Details automatically reflects the updated gallery.
+34. ADMIN REQUEST FLOW
+Dashboard
+      ↓
+Order Requests
+Admin sees:
+All
+New
+In Discussion
+Confirmed
+Completed
+Cancelled
+Then:
+Select Request
+      ↓
+Request Details
+The uploaded admin UI reference confirms request tabs and request table structure.
+35. ADMIN REQUEST VERIFICATION FLOW
+This is one of the most important flows.
+Customer submits request
+        ↓
+Admin receives notification
+        ↓
+Admin opens request
+        ↓
+Reviews products
+        ↓
+Reviews quantities
+        ↓
+Reviews customer details
+        ↓
+Contacts customer
+        ↓
+Discusses availability / price / delivery
+        ↓
+Updates status
+36. ADMIN CUSTOMER COMMUNICATION
+The admin must have direct communication options:
+Phone
+WhatsApp
+The system does not need a complex internal chat system.
+The business process remains:
+Admin contacts customer manually.
+37. STATUS UPDATE FLOW
+Example:
+Request Received
+       ↓
+Admin contacts customer
+       ↓
+In Discussion
+       ↓
+Customer agrees
+       ↓
+Confirmed
+Then:
+Confirmed
+       ↓
+Stock decreases
+       ↓
+Customer receives status update
+38. INVENTORY FLOW
+This is the critical rule:
+Request Received
+Stock unchanged
+In Discussion
+Stock unchanged
+Confirmed
+Stock decreases
+Completed
+Stock remains decreased
+Cancelled before confirmation
+Stock unchanged
+Cancelled after confirmation
+Restore previously deducted stock
+39. INVENTORY UPDATE EXAMPLE
+Suppose:
+Rocket Classic
+Stock = 80
+Customer requests:
+Quantity = 10
+Request Received:
+Stock = 80
+In Discussion:
+Stock = 80
+Confirmed:
+Stock = 70
+This ensures inventory isn't falsely reduced just because someone submitted a request.
+40. CUSTOMER STATUS NOTIFICATION
+When admin updates the request:
+Admin changes status
+       ↓
+Save
+       ↓
+System records status change
+       ↓
+Customer notification created
+Required customer notification:
+Request status updated
+No unnecessary notification ecosystem in V1.
+41. ADMIN NOTIFICATION
+When customer submits a request:
+Customer
+ ↓
+Submit Request
+ ↓
+Request created
+ ↓
+Admin notification
+Notification:
+New Customer Request
+Admin can open it directly.
+42. NOTIFICATION FLOW
+Type 1 — Admin
+New Request
+      ↓
+Admin Notification
+      ↓
+Open Request
+Type 2 — Customer
+Admin updates status
+      ↓
+Customer Notification
+      ↓
+Open Request Details
+That's enough for V1.
+43. SETTINGS FLOW
+Admin:
+Dashboard
+   ↓
+Settings
+Inside Settings:
+General
+Website
+Banners
+Offers
+Notifications
+Contact & Social
+Account
+We are intentionally not putting Banners, Offers, Notifications etc. as separate sidebar modules.
+They belong under Settings because they control website behaviour/content.
+44. WEBSITE CONTENT FLOW
+Example:
+Admin
+ ↓
+Settings
+ ↓
+Banners
+ ↓
+Edit Banner
+ ↓
+Save
+ ↓
+Database
+ ↓
+Landing Page updates
+Same principle applies to offers and contact/social content.
+45. BANNER FLOW
+Settings
+ ↓
+Banners
+ ↓
+Add / Edit
+ ↓
+Upload image
+ ↓
+Set content
+ ↓
+Enable / Disable
+ ↓
+Save
+Public website:
+Active banner
+ ↓
+Landing page
+46. OFFERS FLOW
+Settings
+ ↓
+Offers
+ ↓
+Create / Edit
+ ↓
+Set offer details
+ ↓
+Activate / Deactivate
+ ↓
+Website reflects current state
+47. CONTACT & SOCIAL FLOW
+Settings
+ ↓
+Contact & Social
+ ↓
+Edit
+ ↓
+Save
+Updates:
+Phone
+Email
+Full Address
+Map
+WhatsApp
+Facebook
+Instagram
+YouTube
+These changes reflect on the public website.
+48. ADMIN ACCOUNT FLOW
+Settings
+ ↓
+Account
+ ↓
+Update admin credentials
+ ↓
+Save
+This is separate from customer accounts.
+49. CUSTOMER PROFILE EDIT FLOW
+Customer can edit their profile information.
+Account
+ ↓
+Profile
+ ↓
+Edit
+ ↓
+Update details
+ ↓
+Save
+The customer can manage their own information, including their full address.
+50. CUSTOMER REQUEST EDIT RULE
+This is important.
+A submitted request should not behave like a normal shopping cart after submission.
+Before submission:
+Customer has full control
+After submission:
+Request is recorded
+ ↓
+Admin verification begins
+If changes are required after submission, the customer should contact Kanna/admin rather than silently modifying the already-submitted request.
+51. LOGOUT FLOW
+Customer:
+Account
+ ↓
+Logout
+ ↓
+Destroy session
+ ↓
+Landing / Login
+Admin:
+Sidebar
+ ↓
+Logout
+ ↓
+Destroy admin session
+ ↓
+Admin Login
+52. SESSION PROTECTION
+Customer-only pages
+Request List
+My Requests
+Request Details
+Account
+If unauthenticated:
+Redirect → Login
+Admin-only pages
+Dashboard
+Products Management
+Requests
+Customers
+Inventory
+Settings
+If unauthenticated:
+Redirect → Admin Login
+53. UNAUTHORIZED ACCESS
+Customer attempting:
+/admin
+must not access the admin application.
+Admin pages require an authenticated admin session.
+Likewise, customers should only see their own requests.
+54. REQUEST OWNERSHIP
+Customer A:
+Request #KPP1025
+Customer B must not be able to access it by changing the URL.
+The backend must verify:
+request.customer_id
+==
+authenticated_customer.id
+before returning private request details.
+This is an application-flow/security rule, not merely a UI decision.
+55. ADMIN DATA ACCESS
+Admin has access to:
+All Customer Requests
+All Customers
+All Products
+Inventory
+Website Settings
+according to the admin permissions defined for V1.
+56. COMPLETE CUSTOMER FLOW
+                 ┌──────────────┐
+                 │    LANDING   │
+                 └──────┬───────┘
+                        │
+                Login / Register
+                        │
+                        ▼
+                 ┌──────────────┐
+                 │   PRODUCTS   │
+                 └──────┬───────┘
+                        │
+             Search / Filter / Sort
+                        │
+                        ▼
+              ┌───────────────────┐
+              │ PRODUCT DETAILS   │
+              └─────────┬─────────┘
+                        │
+                  Add to List
+                        │
+                        ▼
+              ┌───────────────────┐
+              │ REQUEST LIST      │
+              └─────────┬─────────┘
+                        │
+              Total >= ₹3,000?
+                    /        \
+                  NO          YES
+                  │            │
+                  ▼            ▼
+              Show Error   Submit Request
+                               │
+                               ▼
+                       Generate Request ID
+                               │
+                               ▼
+                         REQUEST SUCCESS
+                               │
+                               ▼
+                         MY REQUESTS
+                               │
+                               ▼
+                        REQUEST DETAILS
+                               │
+                               ▼
+                    Status Notifications
+57. COMPLETE ADMIN FLOW
+                 ADMIN LOGIN
+                      │
+                      ▼
+                  DASHBOARD
+                      │
+      ┌───────────────┼─────────────────┐
+      │               │                 │
+      ▼               ▼                 ▼
+   PRODUCTS       REQUESTS          CUSTOMERS
+      │               │
+      │               ▼
+      │        VERIFY REQUEST
+      │               │
+      │        CONTACT CUSTOMER
+      │               │
+      │        UPDATE STATUS
+      │               │
+      │        ┌──────┴──────┐
+      │        ▼             ▼
+      │    CONFIRMED     CANCELLED
+      │        │
+      │        ▼
+      │    REDUCE STOCK
+      │
+      ▼
+   INVENTORY
+                      │
+                      ▼
+                   SETTINGS
+                      │
+          ┌───────────┼────────────┐
+          ▼           ▼            ▼
+       Banners      Offers    Contact/Social
+58. REQUEST LIFECYCLE
+Customer
+   │
+   │ Submit Request
+   ▼
+REQUEST RECEIVED
+   │
+   │ Admin reviews/contact
+   ▼
+IN DISCUSSION
+   │
+   │ Customer + Admin confirm
+   ▼
+CONFIRMED
+   │
+   │ Inventory deducted
+   ▼
+COMPLETED
+Alternative:
+REQUEST RECEIVED
+       │
+       ▼
+IN DISCUSSION
+       │
+       ▼
+CANCELLED
+Or:
+CONFIRMED
+    │
+    ▼
+CANCELLED
+    │
+    ▼
+Restore stock
+59. APPLICATION FLOW RULES
+These are the rules Antigravity must not violate:
+01. Search stays inside Products.
+02. No unnecessary standalone Categories page.
+03. Product discovery → Product Details → Add to List.
+04. Request List is not a payment cart.
+05. No online payment in V1.
+06. Minimum request amount is configurable.
+07. Minimum default value = ₹3,000.
+08. Prices are database-driven.
+09. Product images are database/storage-driven.
+10. Products can contain multiple images.
+11. Request ID is generated automatically.
+12. Admin verifies requests manually.
+13. Admin contacts customer manually.
+14. Admin controls request status.
+15. Customer sees the updated status.
+16. Stock reduces only after confirmation.
+17. Website controls are inside Settings.
+18. Admin and customer authentication are separate.
+19. Customers can only access their own requests.
+20. Admin can access all operational data.
+60. FLOW-BASED ACCEPTANCE CRITERIA
+Before development is considered functionally complete:
+☑ Customer can register
+☑ Customer can login
+☑ Customer can Google-login
+☑ Customer reaches Products after login
+☑ Search works within Products
+☑ Filters work
+☑ Sorting works
+☑ Product Details works
+☑ Multiple product images work
+☑ Add to List works
+☑ Quantity modification works
+☑ Request List works
+☑ ₹3,000 minimum is enforced
+☑ Minimum value is configurable
+☑ Request ID is generated
+☑ Request submission works
+☑ Success screen works
+☑ My Requests works
+☑ Request Details works
+☑ Admin receives new-request notification
+☑ Admin can verify request
+☑ Admin can contact customer
+☑ Admin can update status
+☑ Customer receives status notification
+☑ Inventory decreases only after confirmation
+☑ Admin can manage products
+☑ Admin can manage product images
+☑ Admin can change seasonal prices
+☑ Admin can manage customers
+☑ Admin can manage website settings
+☑ Admin can manage banners
+☑ Admin can manage offers
+☑ Admin can manage contact/social
+☑ Admin authentication is protected
+☑ Customer requests are private
+🔥 THE MOST IMPORTANT FLOW FOR ANTIGRAVITY
+Give this as a non-negotiable business rule:
+Kanna Fire Works does not process online payments or complete online sales. The website is a product discovery and request-generation platform. A customer selects products, creates a request, and submits it. The admin manually verifies the request, contacts the customer through phone/WhatsApp, confirms the request, and updates its status. Inventory is deducted only when the request is confirmed.
+This prevents Antigravity from accidentally turning our project into a normal ecommerce checkout system.

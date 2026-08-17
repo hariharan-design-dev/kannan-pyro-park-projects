@@ -1,0 +1,941 @@
+Aama da mawa 🔥 06_DEVELOPMENT_ROADMAP ku move pannalam.
+This is the document that tells Google Antigravity exactly in what order we build Kanna, so it doesn't try to build the entire application at once and create inconsistent code.
+06 — DEVELOPMENT ROADMAP
+Kanna Fire Works — V1.0
+Project: Kanna Fire Works
+Domain: www.kannanpyropark.in
+Development Environment: Google Antigravity
+Version: V1.0
+Status: Ready for Development
+1. DEVELOPMENT OBJECTIVE
+Our development objective is:
+Build the approved Kanna Fire Works website and admin system according to the finalized PRD, TRD, UI/UX design, application flow and database schema — without changing approved business logic or inventing missing functionality.
+The development must happen incrementally.
+DO NOT:
+"Build entire Kanna website"
+INSTEAD:
+"Build one controlled module → test → verify → continue"
+2. DEVELOPMENT PHILOSOPHY
+We follow:
+DOCUMENT
+   ↓
+ARCHITECTURE
+   ↓
+DATABASE
+   ↓
+BACKEND
+   ↓
+AUTH
+   ↓
+ADMIN
+   ↓
+CUSTOMER
+   ↓
+INTEGRATION
+   ↓
+UI MATCHING
+   ↓
+TESTING
+   ↓
+DEPLOYMENT
+3. DEVELOPMENT PHASES
+PHASE 00 — Project Preparation
+PHASE 01 — Application Foundation
+PHASE 02 — Database
+PHASE 03 — Backend / API
+PHASE 04 — Authentication
+PHASE 05 — Admin Foundation
+PHASE 06 — Product Management
+PHASE 07 — Customer Product Experience
+PHASE 08 — Request System
+PHASE 09 — Request Management
+PHASE 10 — Notifications
+PHASE 11 — Settings / CMS
+PHASE 12 — UI Fidelity Pass
+PHASE 13 — Security
+PHASE 14 — Testing
+PHASE 15 — Production Deployment
+PHASE 16 — Final Client Handover
+4. PHASE 00 — PROJECT PREPARATION
+Before writing application code, create the project workspace.
+Tasks
+☐ Create project repository
+☐ Initialize application
+☐ Configure TypeScript
+☐ Configure styling system
+☐ Configure environment variables
+☐ Configure linting
+☐ Configure formatting
+☐ Create folder architecture
+☐ Add documentation folder
+☐ Add README
+☐ Add .env.example
+☐ Add .gitignore
+Documentation must be included
+/docs
+   ├── 01_PRD
+   ├── 02_TRD
+   ├── 03_UI_UX_DESIGN
+   ├── 04_APPLICATION_FLOW
+   ├── 05_DATABASE_SCHEMA
+   ├── 06_DEVELOPMENT_ROADMAP
+   └── 07_AI_ENGINEERING_HANDBOOK
+5. PHASE 01 — APPLICATION FOUNDATION
+Create the base architecture.
+/app
+/components
+/lib
+/services
+/types
+/hooks
+/utils
+/config
+/public
+The exact framework structure should follow the finalized TRD.
+Create:
+☐ Global layout
+☐ Typography
+☐ Design tokens
+☐ Spacing system
+☐ Border-radius system
+☐ Button system
+☐ Input system
+☐ Card system
+☐ Modal system
+☐ Toast/feedback system
+☐ Loading states
+☐ Error states
+6. DESIGN SYSTEM RULE
+Our UI system is already approved.
+Core visual direction
+Premium
+Clean
+Elegant
+Editorial
+Kanna brand identity
+Shape
+Cards and buttons should use approximately:
+20–30% rounded treatment
+No sharp generic rectangles unless specifically required.
+Avoid
+❌ Generic AI SaaS look
+❌ Purple AI gradients
+❌ Glassmorphism
+❌ Excessive rounded-pill UI
+❌ Random component styles
+❌ Unapproved visual elements
+7. PHASE 02 — DATABASE
+Implement the database according to:
+05_DATABASE_SCHEMA
+Create:
+users
+admin_users
+categories
+products
+product_images
+requests
+request_items
+request_status_history
+notifications
+banners
+offers
+site_settings
+contact_details
+social_links
+Database checkpoint
+Before proceeding:
+☐ Tables created
+☐ Relationships verified
+☐ Foreign keys verified
+☐ Constraints verified
+☐ Seed data created
+☐ Migration tested
+STOP HERE AND TEST.
+Do not build the whole frontend before confirming the database works.
+8. PHASE 03 — BACKEND / API
+Build APIs around actual business operations.
+Product APIs
+GET    /products
+GET    /products/:id
+POST   /admin/products
+PATCH  /admin/products/:id
+DELETE /admin/products/:id
+Product image APIs
+POST   /admin/products/:id/images
+PATCH  /admin/product-images/:id
+DELETE /admin/product-images/:id
+Request APIs
+POST   /requests
+GET    /requests/my
+GET    /requests/:id
+Admin request APIs
+GET   /admin/requests
+GET   /admin/requests/:id
+PATCH /admin/requests/:id/status
+Exact endpoint naming can follow the TRD implementation, but the business operations must remain the same.
+9. PHASE 04 — AUTHENTICATION
+Build authentication before private customer/admin screens.
+Customer
+Register
+   ↓
+Login
+   ↓
+Session
+   ↓
+Protected Account / Requests
+Customer authentication supports the approved login methods.
+Admin
+Admin Login
+   ↓
+Validate username/password
+   ↓
+Admin Session
+   ↓
+Admin Dashboard
+Admin authentication remains completely separate.
+10. AUTHENTICATION CHECKPOINT
+Test:
+☐ Customer registration
+☐ Customer login
+☐ Customer logout
+☐ Invalid credentials
+☐ Protected customer route
+☐ Admin login
+☐ Admin logout
+☐ Invalid admin credentials
+☐ Protected admin route
+☐ Customer cannot access admin
+☐ Admin session is separate
+STOP AND TEST.
+11. PHASE 05 — ADMIN FOUNDATION
+Build the admin shell first.
+Admin Login
+     ↓
+Dashboard
+     ↓
+Sidebar
+Admin navigation:
+Dashboard
+Products
+Requests
+Customers
+Inventory
+Settings
+The UI must follow the approved admin design.
+12. ADMIN DASHBOARD
+Implement:
+Total Requests
+New Requests
+Confirmed Requests
+Completed Requests
+Recent Requests
+Inventory / Product overview
+Data must come from the backend.
+Never create fake static dashboard numbers.
+13. PHASE 06 — PRODUCT MANAGEMENT
+This is the first major operational module.
+Admin flow
+Products
+   ↓
+View Products
+   ↓
+Add Product
+   ↓
+Edit Product
+   ↓
+Manage Images
+   ↓
+Manage Stock
+   ↓
+Manage Price
+14. ADD PRODUCT
+Implement the exact approved form.
+Fields:
+Product Name
+Category
+Description
+Specifications
+Price
+Stock
+Multiple Images
+Active / Inactive
+Image workflow
+Upload
+ ↓
+Preview
+ ↓
+Set Primary
+ ↓
+Reorder
+ ↓
+Save
+15. PRODUCT MANAGEMENT CHECKPOINT
+Before moving forward:
+☐ Add product works
+☐ Edit product works
+☐ Product deletion/deactivation works
+☐ Price updates work
+☐ Stock updates work
+☐ Multiple images work
+☐ Primary image works
+☐ Image ordering works
+☐ Product search works
+☐ Product data persists after refresh
+16. PHASE 07 — CUSTOMER PRODUCT EXPERIENCE
+Now build the customer-facing product experience.
+Flow:
+Landing
+   ↓
+Login
+   ↓
+Products
+   ↓
+Product Details
+17. PRODUCTS PAGE
+Implement:
+Product Search
+Filters
+Sort
+Product Cards
+Product Availability
+Product Price
+Remember:
+No separate customer Categories page.
+Categories remain available as product metadata/filtering where required.
+18. PRODUCT DETAILS
+Implement:
+Product Gallery
+Product Name
+Price
+Availability
+Description
+Specifications
+Quantity
+Add to List
+Gallery
+Must support dynamic multiple images:
+Image 1
+Image 2
+Image 3
+Image 4
+...
+Not hardcoded to four.
+19. PHASE 08 — REQUEST SYSTEM
+This is the heart of Kanna's business logic.
+Product Details
+      ↓
+Add to List
+      ↓
+Request List
+      ↓
+Modify Quantity
+      ↓
+Submit Request
+20. REQUEST LIST
+Implement:
+☐ Add product
+☐ Remove product
+☐ Increase quantity
+☐ Decrease quantity
+☐ Calculate subtotal
+☐ Calculate total
+☐ Validate stock
+☐ Minimum request amount
+☐ Submit request
+21. MINIMUM REQUEST VALUE
+Default:
+₹3,000
+But:
+❌ Do not hardcode
+Instead:
+site_settings
+      ↓
+minimum_request_amount
+      ↓
+Backend validation
+      ↓
+Frontend display
+22. REQUEST SUBMISSION
+Backend must validate:
+Customer authenticated?
+       ↓
+List not empty?
+       ↓
+Products still active?
+       ↓
+Quantities valid?
+       ↓
+Minimum amount satisfied?
+       ↓
+Calculate totals server-side
+       ↓
+Create request
+       ↓
+Create request items
+       ↓
+Generate Request ID
+       ↓
+Create notification
+23. REQUEST CREATION CHECKPOINT
+Test:
+☐ Request ID generated
+☐ Request items stored
+☐ Price snapshots stored
+☐ Quantity stored
+☐ Total stored
+☐ Customer linked
+☐ Initial status = REQUEST_RECEIVED
+☐ Admin notification created
+24. PHASE 09 — ADMIN REQUEST MANAGEMENT
+Build:
+Admin
+ ↓
+Requests
+ ↓
+Request Details
+Admin can:
+View request
+View customer
+View products
+View quantities
+View estimated total
+Contact customer
+Update status
+25. REQUEST STATUS SYSTEM
+Implement exactly:
+REQUEST_RECEIVED
+       ↓
+IN_DISCUSSION
+       ↓
+CONFIRMED
+       ↓
+COMPLETED
+Alternative:
+REQUEST_RECEIVED
+       ↓
+CANCELLED
+or:
+IN_DISCUSSION
+       ↓
+CANCELLED
+26. STATUS UPDATE ENGINE
+When admin updates status:
+Admin changes status
+        ↓
+Validate transition
+        ↓
+Update request
+        ↓
+Create status history record
+        ↓
+Create customer notification
+27. CRITICAL — CONFIRMATION TRANSACTION
+When status changes to:
+CONFIRMED
+the backend must:
+BEGIN TRANSACTION
+Check current stock
+       ↓
+Deduct requested quantity
+       ↓
+Update request status
+       ↓
+Create status history
+       ↓
+Create customer notification
+COMMIT
+If stock is insufficient:
+ROLLBACK
+and do not confirm the request.
+28. PHASE 10 — NOTIFICATIONS
+Keep V1 simple.
+Admin notification
+New Customer Request
+Customer notification
+Request Status Updated
+Notifications should link to the relevant request.
+29. PHASE 11 — SETTINGS / CMS
+Implement the settings modules:
+Settings
+ ├── Home
+ ├── Banners
+ ├── Offers
+ ├── Notifications
+ ├── Contact & Social
+ └── Account
+These were specifically identified in our final admin navigation.
+30. SETTINGS — HOME
+Allow editable website-level content that has been approved for CMS control.
+Don't create extra fields unless required by the UI/PRD.
+31. SETTINGS — BANNERS
+Admin can:
+Add
+Edit
+Enable
+Disable
+Reorder
+Customer landing page reads only active banners.
+32. SETTINGS — OFFERS
+Admin can:
+Create Offer
+Edit Offer
+Activate
+Deactivate
+Set Start/End Date
+33. SETTINGS — CONTACT & SOCIAL
+Admin manages:
+Phone
+Email
+WhatsApp
+Full Address
+Map
+Facebook
+Instagram
+YouTube
+The landing page consumes this data dynamically.
+34. SETTINGS — ACCOUNT
+Admin can manage their account credentials.
+35. PHASE 12 — UI FIDELITY PASS
+🔥 This phase is extremely important for our project.
+We already designed the UI.
+Development is not finished when functionality works.
+It is finished only when:
+DESIGN REFERENCE
+       ↓
+IMPLEMENTED SCREEN
+       ↓
+VISUAL COMPARISON
+       ↓
+CORRECTION
+       ↓
+MATCH
+36. SCREEN-BY-SCREEN DEVELOPMENT RULE
+For every screen, follow:
+1. Open approved UI reference
+2. Study layout
+3. Identify components
+4. Implement structure
+5. Connect real data
+6. Compare with reference
+7. Fix spacing
+8. Fix typography
+9. Fix dimensions
+10. Fix alignment
+11. Fix responsive behaviour
+12. Final visual verification
+Do not move to the next screen until the current one passes.
+37. UI IMPLEMENTATION ORDER
+Customer
+01 Landing Page
+02 Login
+03 Register
+04 Products
+05 Product Details
+06 Request List
+07 Request Success
+08 My Requests
+09 Request Details
+10 Account
+11 Notifications
+Admin
+01 Admin Login
+02 Dashboard
+03 Products
+04 Add Product
+05 Edit Product
+06 Requests
+07 Request Details
+08 Customers
+09 Inventory
+10 Settings
+11 Banners
+12 Offers
+13 Notifications
+14 Contact & Social
+15 Admin Account
+38. UI QUALITY GATE
+For every screen:
+☐ Layout matches design
+☐ Header matches
+☐ Navigation matches
+☐ Typography matches
+☐ Spacing matches
+☐ Card radius matches
+☐ Buttons match
+☐ Icons match
+☐ Images use correct aspect ratios
+☐ Empty states match
+☐ Loading states exist
+☐ Error states exist
+☐ Desktop verified
+☐ Mobile verified
+39. PHASE 13 — SECURITY
+Before deployment:
+☐ Password hashing
+☐ Session security
+☐ Protected API routes
+☐ Admin authorization
+☐ Customer ownership validation
+☐ Request authorization
+☐ Input validation
+☐ SQL injection protection
+☐ XSS protection
+☐ CSRF protection where applicable
+☐ Secure environment variables
+☐ Rate limiting where appropriate
+40. PHASE 14 — TESTING
+Testing should happen in layers.
+Unit
+Price calculation
+Minimum request validation
+Status validation
+Stock calculation
+Integration
+Login → Session
+Product → Database
+Request → Database
+Confirmation → Inventory
+Status → Notification
+End-to-end
+Customer registration
+       ↓
+Login
+       ↓
+Products
+       ↓
+Product Details
+       ↓
+Add to List
+       ↓
+Submit Request
+       ↓
+Admin receives
+       ↓
+Admin confirms
+       ↓
+Stock decreases
+       ↓
+Customer sees status
+41. COMPLETE CUSTOMER QA SCENARIO
+Run this before production:
+1. Open website
+2. Register
+3. Login
+4. Browse Products
+5. Search
+6. Filter
+7. Sort
+8. Open product
+9. View multiple images
+10. Select quantity
+11. Add to List
+12. Modify quantity
+13. Submit below ₹3,000 → should fail
+14. Submit above ₹3,000 → should succeed
+15. Receive Request ID
+16. Open My Requests
+17. Open Request Details
+18. Wait for admin status update
+19. Verify notification
+20. Verify updated status
+42. COMPLETE ADMIN QA SCENARIO
+1. Open Admin Login
+2. Login
+3. Dashboard loads
+4. View request
+5. Open customer information
+6. Open requested products
+7. Contact customer
+8. Change status → In Discussion
+9. Verify status history
+10. Change → Confirmed
+11. Verify stock reduction
+12. Verify customer notification
+13. Change → Completed
+14. Verify customer sees Completed
+43. PRODUCT QA SCENARIO
+Admin
+ ↓
+Add Product
+ ↓
+Add 4 images
+ ↓
+Set primary image
+ ↓
+Set price
+ ↓
+Set stock
+ ↓
+Save
+ ↓
+Customer
+ ↓
+Products
+ ↓
+Product appears
+ ↓
+Product Details
+ ↓
+Gallery works
+44. SEASONAL PRICE QA
+Test:
+Current price = ₹500
+Admin changes:
+₹500 → ₹650
+Then verify:
+Products page = ₹650
+Product Details = ₹650
+New Request = ₹650 snapshot
+Existing requests must preserve their old snapshot price.
+45. INVENTORY QA
+Example:
+Stock = 50
+Customer requests:
+10
+Before confirmation:
+Stock = 50
+After confirmation:
+Stock = 40
+This must be tested.
+46. REQUEST CANCELLATION QA
+Before confirmation
+Stock = 50
+Request cancelled
+Stock = 50
+After confirmation
+Stock = 40
+Confirmed request cancelled
+Stock = 50
+Only if our cancellation business rule allows post-confirmation cancellation.
+47. PHASE 15 — PRODUCTION DEPLOYMENT
+Before deployment:
+☐ Production database
+☐ Production environment variables
+☐ Build succeeds
+☐ Database migrations applied
+☐ Seed/admin account configured
+☐ Image storage configured
+☐ API configured
+☐ HTTPS enabled
+☐ Domain configured
+48. DOMAIN DEPLOYMENT
+Client already owns:
+www.kannanpyropark.in
+Our responsibility:
+Production hosting
+       ↓
+Domain DNS configuration
+       ↓
+SSL / HTTPS
+       ↓
+www.kannanpyropark.in
+       ↓
+Kanna application
+The actual DNS records depend on the selected hosting provider.
+49. PRODUCTION CHECK
+After deployment:
+https://www.kannanpyropark.in
+Verify:
+☐ Landing
+☐ Login
+☐ Register
+☐ Products
+☐ Product Details
+☐ Request List
+☐ Request Submission
+☐ Admin Login
+☐ Admin Dashboard
+☐ Product Management
+☐ Request Management
+☐ Status Updates
+☐ Notifications
+☐ Settings
+☐ Mobile responsiveness
+☐ HTTPS
+50. PHASE 16 — CLIENT HANDOVER
+Final handover should include:
+Website
+Admin Panel
+Admin credentials
+Database access procedure
+Hosting access
+Domain configuration
+Environment configuration
+Project source
+Documentation
+Backup procedure
+Basic admin usage guide
+Do not send sensitive production secrets through normal chat/documentation.
+51. DEVELOPMENT GATES
+This is the rule I want us to follow with Antigravity.
+PHASE COMPLETE
+      ↓
+TEST
+      ↓
+PASS?
+ ┌────┴────┐
+NO        YES
+ │          │
+FIX         ▼
+ │       NEXT PHASE
+ └──────────┘
+Never:
+Build 10 features
+ ↓
+Test everything at the end
+Instead:
+Build
+ ↓
+Test
+ ↓
+Verify
+ ↓
+Commit
+ ↓
+Next
+52. GIT CHECKPOINTS
+After every stable module:
+git commit
+Example:
+feat: complete authentication
+feat: complete product management
+feat: complete customer products
+feat: complete request workflow
+feat: complete admin request management
+feat: complete settings
+fix: request inventory transaction
+fix: product gallery
+This gives us rollback points.
+53. GOOGLE ANTIGRAVITY WORKFLOW
+This is how I want you to use Antigravity.
+❌ Don't give:
+Build my complete Kanna Fire Works website.
+✅ Give:
+Read the project documentation. Implement Phase 1 only. Do not modify approved business logic or create functionality outside the documentation. After implementation, verify the acceptance criteria.
+Then next:
+Implement Phase 2 only...
+54. EVERY ANTIGRAVITY PROMPT SHOULD CONTAIN
+CONTEXT
+ ↓
+DOCUMENTS TO READ
+ ↓
+CURRENT PHASE
+ ↓
+TASK
+ ↓
+UI REFERENCE
+ ↓
+BUSINESS RULES
+ ↓
+TECHNICAL CONSTRAINTS
+ ↓
+ACCEPTANCE CRITERIA
+ ↓
+DO NOT CHANGE
+This will massively reduce AI hallucination.
+55. SCREEN DEVELOPMENT PROTOCOL
+For each screen, use:
+REFERENCE
+   ↓
+ANALYZE
+   ↓
+BUILD
+   ↓
+CONNECT DATA
+   ↓
+COMPARE
+   ↓
+FIX
+   ↓
+TEST
+   ↓
+APPROVE
+And only then move to the next screen.
+56. MASTER DEVELOPMENT ORDER
+This is the final sequence I recommend:
+01. Project Setup
+        ↓
+02. Database
+        ↓
+03. Backend Foundation
+        ↓
+04. Authentication
+        ↓
+05. Admin Shell
+        ↓
+06. Admin Dashboard
+        ↓
+07. Product CRUD
+        ↓
+08. Product Images
+        ↓
+09. Customer Landing
+        ↓
+10. Customer Products
+        ↓
+11. Product Details
+        ↓
+12. Request List
+        ↓
+13. Request Creation
+        ↓
+14. My Requests
+        ↓
+15. Admin Requests
+        ↓
+16. Request Status Engine
+        ↓
+17. Inventory Transaction
+        ↓
+18. Notifications
+        ↓
+19. Settings / CMS
+        ↓
+20. UI Fidelity Pass
+        ↓
+21. Security
+        ↓
+22. Testing
+        ↓
+23. Production Build
+        ↓
+24. Domain Deployment
+        ↓
+25. Final QA
+        ↓
+26. Client Handover
+57. WHAT WE SHOULD NOT BUILD IN V1
+To keep the project clean:
+❌ Online payment
+❌ OTP authentication
+❌ Complex internal chat
+❌ Separate Categories page
+❌ Customer-to-customer features
+❌ Unapproved analytics system
+❌ Unapproved loyalty system
+❌ Unapproved coupon engine
+❌ Unapproved delivery tracking
+❌ Unapproved multi-admin permission hierarchy
+If the client asks for them later, they become V2 scope.
+58. DEVELOPMENT DEFINITION OF DONE
+The project is considered V1 complete only when:
+FUNCTIONAL
+   +
+DATABASE
+   +
+BUSINESS LOGIC
+   +
+SECURITY
+   +
+UI FIDELITY
+   +
+RESPONSIVENESS
+   +
+TESTING
+   +
+DEPLOYMENT
+All are required.
+A page that looks beautiful but doesn't work = ❌
+A page that works but doesn't match our approved design = ❌
+A page that works and looks right but has insecure backend logic = ❌
+We need all three.

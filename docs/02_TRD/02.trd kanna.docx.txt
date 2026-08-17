@@ -1,0 +1,1099 @@
+02 — TECHNICAL REQUIREMENTS DOCUMENT
+Kanna Fire Works — V1.0
+Document: Kanna Fire Works TRD
+Version: 1.0
+Status: Development Reference
+Related Document: 01_PRD
+Development Tool: Google Antigravity
+1. TECHNICAL OBJECTIVE
+Build a production-ready full-stack web application for Kanna Fire Works with:
+Premium customer-facing website
+Product catalogue
+Search/filter/sort
+Product details
+Multiple product images
+Customer authentication
+Request/cart system
+Request status tracking
+Admin dashboard
+Product management
+Inventory management
+Customer management
+Website settings
+Notifications
+Phone/WhatsApp communication
+Responsive UI
+Secure backend
+Production deployment on client's domain
+The implementation must follow the approved UI designs exactly rather than allowing the AI development tool to redesign screens.
+2. TECHNOLOGY STACK
+Frontend
+Next.js
+React
+TypeScript
+Tailwind CSS
+shadcn/ui
+Recommended architecture:
+Next.js App Router
+        ↓
+React Components
+        ↓
+TypeScript
+        ↓
+Tailwind CSS
+        ↓
+shadcn/ui
+Backend
+Use the Next.js application as the primary backend layer.
+Next.js
+├── Server Components
+├── Server Actions
+├── Route Handlers / API endpoints
+└── Database access layer
+Avoid creating a separate backend server unless an actual requirement appears later.
+This keeps the V1 architecture simpler.
+3. DATABASE
+Database
+PostgreSQL
+The application should use a relational database because Kanna has strongly related entities:
+Users
+Products
+Categories
+Product Images
+Requests
+Request Items
+Inventory
+Notifications
+Settings
+Banners
+Offers
+A relational database is particularly important for:
+Request → Request Items
+Product → Product Images
+Customer → Requests
+Request → Inventory transaction
+Admin → Request status updates
+4. ORM
+Prisma ORM
+Architecture:
+Application
+     ↓
+Prisma
+     ↓
+PostgreSQL
+Prisma should be the primary database-access layer.
+Do not mix Prisma with random direct SQL queries unless there is a documented technical reason.
+5. VALIDATION
+Use:
+Zod
+Validation must exist at the server boundary.
+Example:
+Client input
+     ↓
+Zod validation
+     ↓
+Business-rule validation
+     ↓
+Database operation
+Never trust frontend validation alone.
+6. AUTHENTICATION ARCHITECTURE
+There are two authentication systems.
+Customer
+Mobile + Password
+OR
+Google Login
+Admin
+Username + Password
+They should be logically separated.
+7. CUSTOMER AUTHENTICATION
+Customer credentials:
+Mobile Number
+Password
+Google authentication:
+Google OAuth
+No OTP system in V1.
+Therefore we do not need:
+SMS gateway
+OTP service
+OTP verification API
+OTP database tables
+8. ADMIN AUTHENTICATION
+Admin login:
+Username
+Password
+Admin should have a dedicated role.
+Example:
+role = ADMIN
+The server must verify authorization for every admin-only operation.
+Hiding the admin page in the frontend is not sufficient security.
+9. AUTHORIZATION MODEL
+Minimum roles:
+CUSTOMER
+ADMIN
+Potential future roles can be introduced later.
+For V1:
+Customer
+  ↓
+Customer resources only
+Admin
+  ↓
+Administrative resources
+A customer must never be able to:
+Modify product price
+Modify stock
+Change request status
+Access another customer's request
+Access admin settings
+Upload website banners
+Modify offers
+10. APPLICATION ARCHITECTURE
+High-level architecture:
+                   INTERNET
+                       │
+                       ↓
+              kannanpyropark.in
+                       │
+                       ↓
+                Next.js App
+          ┌────────────┴────────────┐
+          ↓                         ↓
+     Customer UI               Admin UI
+          │                         │
+          └────────────┬────────────┘
+                       ↓
+              Server Actions /
+              Route Handlers
+                       │
+                       ↓
+                 Business Logic
+                       │
+                       ↓
+                    Prisma
+                       │
+                       ↓
+                  PostgreSQL
+                       │
+             ┌─────────┴─────────┐
+             ↓                   ↓
+        File Storage        Google OAuth
+11. APPLICATION MODULES
+The codebase should be divided conceptually into:
+Authentication
+Products
+Product Images
+Categories
+Requests
+Request Items
+Inventory
+Customers
+Notifications
+Banners
+Offers
+Settings
+Contact
+Admin
+Avoid putting the entire application logic inside a few giant files.
+12. ROUTE STRUCTURE
+Recommended route structure:
+/
+├── /login
+├── /signup
+├── /products
+├── /products/[slug]
+├── /requests
+├── /requests/[id]
+├── /request-success
+├── /account
+├── /contact
+│
+└── /admin
+    ├── /dashboard
+    ├── /products
+    ├── /products/new
+    ├── /products/[id]/edit
+    ├── /requests
+    ├── /requests/[id]
+    ├── /customers
+    ├── /customers/[id]
+    ├── /inventory
+    └── /settings
+Important:
+Routes are implementation structure, not necessarily separate UI pages.
+For example, Search does not get its own route.
+13. CUSTOMER PAGE RESPONSIBILITIES
+Landing
+Purpose:
+Brand introduction
+Product discovery
+Why Kanna
+Featured products
+Contact/location
+CTA
+Login
+Purpose:
+Mobile + Password
+Google Login
+Signup
+Purpose:
+Name
+Mobile
+Full Address
+Password
+Confirm Password
+Products
+Purpose:
+Search
+Filter
+Sort
+Product Grid
+Product Details
+Purpose:
+Image Gallery
+Product Information
+Price
+Availability
+Quantity
+Add to Request
+Related Products
+Requests
+Purpose:
+Current Request
+Request History
+Request Status
+Request ID
+Request Details
+Purpose:
+Products
+Quantities
+Total
+Status
+Request ID
+Customer details
+Account
+Purpose:
+Profile
+Mobile
+Address
+Password/account controls
+14. ADMIN PAGE RESPONSIBILITIES
+Dashboard
+Provides:
+Total Requests
+New Requests
+Accepted
+Completed
+Low Stock
+Out of Stock
+Recent Requests
+Products
+Provides:
+Search
+Product list
+Category
+Price
+Stock
+Status
+Actions
+Add Product
+Provides:
+Name
+Category
+Description
+Specifications
+Price
+Stock
+Multiple Images
+Status
+Requests
+Provides:
+Request list
+Search/filter
+Status
+Customer
+Items
+Total
+Date
+Actions
+Customers
+Provides:
+Customer list
+Customer details
+Request history
+Inventory
+Provides:
+Stock overview
+Low stock
+Out of stock
+Product inventory
+Settings
+Contains:
+Website
+Banners
+Offers
+Notifications
+Contact & Social
+Account
+15. PRODUCT DATA FLOW
+Admin
+ ↓
+Create Product
+ ↓
+Validate
+ ↓
+Store Product
+ ↓
+Upload Images
+ ↓
+Store Image References
+ ↓
+Product becomes available
+ ↓
+Customer Products page
+ ↓
+Customer opens Product Details
+16. PRODUCT IMAGE STORAGE
+Products support multiple images.
+Recommended structure:
+Product
+  ├── Image 1
+  ├── Image 2
+  ├── Image 3
+  └── Image 4
+Database should not store the actual image binary.
+Instead:
+Database
+   ↓
+image URL/path
+   ↓
+Storage
+   ↓
+Actual image
+Admin can:
+Upload
+Delete
+Replace
+Reorder
+Set primary image
+17. PRODUCT SLUG
+Products should have a unique slug.
+Example:
+Product:
+Flower Pot Big
+Slug:
+flower-pot-big
+URL:
+/products/flower-pot-big
+This is preferable to exposing database IDs directly in the public URL.
+18. PRODUCT PRICE ARCHITECTURE
+Product price belongs to the database.
+Example:
+Product
+├── id
+├── name
+├── price
+├── stock
+└── ...
+Frontend must fetch current price dynamically.
+Never:
+const price = 150;
+for real product data.
+19. REQUEST ARCHITECTURE
+A request consists of:
+Request
+   │
+   ├── Customer
+   │
+   ├── Request ID
+   │
+   ├── Status
+   │
+   ├── Total
+   │
+   └── Request Items
+             ├── Product
+             ├── Quantity
+             ├── Price Snapshot
+             └── Subtotal
+20. PRICE SNAPSHOT
+This is technically important.
+When a customer submits a request, the request item should preserve the price used at that moment.
+Example:
+Product current price:
+₹500
+Request submitted:
+₹500
+Admin later changes product price:
+₹650
+The old request should still show:
+₹500
+Therefore RequestItem should have a price snapshot.
+Do not calculate historical request totals from today's product price.
+21. REQUEST TOTAL
+The total should be derived from request items.
+Example:
+Product A
+₹500 × 2 = ₹1,000
+Product B
+₹750 × 3 = ₹2,250
+Total
+₹3,250
+Then:
+₹3,250 >= configured minimum
+Request can be submitted.
+22. MINIMUM REQUEST VALUE
+The value must come from Settings.
+Example:
+settings.minimumRequestValue
+Default:
+3000
+But the value should be changeable by Admin.
+Frontend and backend must both respect this rule.
+23. REQUEST CREATION FLOW
+Customer
+ ↓
+Select Products
+ ↓
+Request State
+ ↓
+Review
+ ↓
+Server receives submission
+ ↓
+Validate customer
+ ↓
+Validate products
+ ↓
+Validate quantities
+ ↓
+Fetch current product prices
+ ↓
+Calculate total
+ ↓
+Check minimum
+ ↓
+Create Request
+ ↓
+Create Request Items
+ ↓
+Generate Request ID
+ ↓
+Create Admin Notification
+ ↓
+Return success
+24. REQUEST ID GENERATION
+Request ID must be unique.
+Example:
+KFW-000001
+KFW-000002
+KFW-000003
+The actual generation strategy will be defined in the database design.
+Never rely on the frontend to generate the unique identifier.
+25. REQUEST STATUS ENUM
+Recommended technical enum:
+NEW
+UNDER_REVIEW
+ACCEPTED
+COMPLETED
+CANCELLED
+UI labels can display:
+New Request
+Under Review
+Accepted
+Completed
+Cancelled
+The database should store stable enum values, not presentation strings.
+26. STATUS TRANSITIONS
+Allowed transitions:
+NEW
+ ├──> UNDER_REVIEW
+ └──> CANCELLED
+UNDER_REVIEW
+ ├──> ACCEPTED
+ └──> CANCELLED
+ACCEPTED
+ ├──> COMPLETED
+ └──> CANCELLED
+The UI should not allow invalid transitions.
+27. INVENTORY TRANSACTION
+Inventory update must happen server-side.
+When:
+Request = ACCEPTED
+the system must:
+Check current stock
+ ↓
+Ensure enough stock
+ ↓
+Deduct requested quantity
+ ↓
+Record inventory change
+ ↓
+Update request status
+These operations should happen atomically.
+28. WHY TRANSACTION IS REQUIRED
+Imagine:
+Stock = 10
+Customer requests = 6
+At the same time another request tries:
+Customer requests = 7
+Without a database transaction, both could succeed.
+That could create:
+10 - 6 - 7 = -3
+which is invalid.
+Therefore stock updates must use transactional database logic.
+29. CANCEL AFTER ACCEPTANCE
+If:
+ACCEPTED
+ ↓
+CANCELLED
+the system should restore the quantity previously deducted.
+Example:
+Stock = 20
+Accepted request:
+Quantity = 5
+Stock = 15
+Request cancelled
+Stock = 20
+This must be handled through inventory transaction records rather than unreliable manual calculations.
+30. NOTIFICATION ARCHITECTURE
+V1 has two primary notification events.
+Admin
+Customer submits request
+        ↓
+Admin notification
+Customer
+Admin changes request status
+        ↓
+Customer notification
+Notifications should be associated with the relevant user/request.
+31. PHONE & WHATSAPP
+The application should support communication links.
+Example:
+Call
+tel:+91XXXXXXXXXX
+WhatsApp:
+wa.me/91XXXXXXXXXX
+The actual client number should be stored in configurable settings rather than hardcoded across components.
+32. CONTACT SETTINGS
+Store:
+Business Phone
+Email
+Full Address
+Map Location
+WhatsApp
+Facebook
+Instagram
+YouTube
+The frontend reads these values dynamically.
+33. WEBSITE SETTINGS ARCHITECTURE
+Settings should have a structured configuration model.
+Example:
+Settings
+├── Website
+├── Banners
+├── Offers
+├── Notifications
+├── Contact & Social
+└── Account
+This keeps website-level controls centralized.
+34. ADMIN PRODUCT IMAGE MANAGEMENT
+When editing a product:
+Existing Images
+     ↓
+Preview
+     ↓
+Reorder
+     ↓
+Delete
+     ↓
+Upload New
+     ↓
+Set Primary
+     ↓
+Save
+Image deletion must not accidentally delete the entire product.
+35. SEARCH ARCHITECTURE
+For V1, product search can initially use PostgreSQL-compatible querying.
+Search should operate against fields such as:
+Product Name
+Category
+Avoid introducing an external search engine unless product scale later requires it.
+36. FILTER ARCHITECTURE
+Filters should be query-driven.
+Example:
+/products?category=sparklers&min=100&max=500
+The server should validate query parameters before querying the database.
+37. ADMIN SEARCH
+Admin should be able to search relevant entities such as:
+Products
+Requests
+Customers
+Search should happen against appropriate indexed fields.
+38. ERROR HANDLING
+The application must have clear handling for:
+Invalid input
+Authentication failure
+Unauthorized access
+Product not found
+Request not found
+Insufficient stock
+Minimum value not reached
+Database failure
+Image upload failure
+Network failure
+Do not expose internal stack traces to customers.
+39. LOADING STATES
+Every data-heavy page needs a loading experience.
+Examples:
+Products loading
+Request loading
+Dashboard loading
+Customer loading
+Inventory loading
+Use the approved design language.
+Avoid blank screens.
+40. EMPTY STATES
+Important empty states:
+No products found
+No search results
+No requests
+No notifications
+No customers
+No inventory issues
+No banners
+No offers
+Each should have a meaningful message and relevant action where applicable.
+41. FORM VALIDATION
+All forms must validate:
+Required fields
+Correct formats
+String length
+Numeric values
+File types
+File sizes
+Password requirements
+Mobile number
+Validation must happen:
+Frontend
++
+Backend
+42. FILE UPLOAD SECURITY
+Product images should:
+Validate file type
+Validate file size
+Reject unsupported formats
+Generate safe filenames
+Prevent executable uploads
+Store outside sensitive application code paths
+43. DATABASE INTEGRITY
+Database should enforce:
+Required fields
+Unique fields
+Foreign keys
+Valid relationships
+Appropriate indexes
+Examples:
+User.mobile → unique
+User.email → unique where applicable
+Product.slug → unique
+Request.requestId → unique
+44. DATABASE TRANSACTIONS
+Transactions should be used for critical multi-step operations:
+Request acceptance
+Verify request
++
+Verify stock
++
+Deduct stock
++
+Update request status
++
+Create inventory transaction
+Request cancellation after acceptance
+Verify accepted request
++
+Restore stock
++
+Update status
++
+Create inventory transaction
+Request submission
+Validate products
++
+Calculate total
++
+Create request
++
+Create request items
++
+Create notification
+45. AUDITABILITY
+Important admin actions should be traceable.
+At minimum, the system should know:
+Who changed request status
+When it changed
+What the previous status was
+What the new status is
+Inventory changes should similarly be traceable.
+46. ENVIRONMENT VARIABLES
+Sensitive configuration must never be committed to Git.
+Example:
+DATABASE_URL
+AUTH_SECRET
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+NEXT_PUBLIC_APP_URL
+STORAGE_CONFIGURATION
+Production and development environment values should be separated.
+47. SOURCE CONTROL
+Use:
+Git
+GitHub
+Recommended branch model:
+main
+develop
+feature/*
+fix/*
+Do not directly experiment on production.
+48. DEVELOPMENT ENVIRONMENTS
+Minimum:
+Development
+Production
+Preferably:
+Local
+Preview
+Production
+49. DEPLOYMENT
+The final production application must run on:
+https://kannanpyropark.in
+Domain configuration includes:
+Domain
+ ↓
+DNS
+ ↓
+Hosting
+ ↓
+Next.js application
+ ↓
+Database
+The client already owns the domain.
+Hosting provider still needs to be selected/configured during deployment.
+50. DATABASE DEPLOYMENT
+Production database should be PostgreSQL.
+The production database must:
+Have secure credentials
+Use encrypted connections where supported
+Have backups
+Restrict unauthorized access
+Be separate from local development DB
+51. PERFORMANCE
+The application should prioritize:
+Fast initial load
+Optimized images
+Lazy loading where appropriate
+Server-side data fetching where useful
+Pagination
+Database indexing
+Minimal unnecessary client-side JavaScript
+Product pages should not load the entire catalogue unnecessarily.
+52. IMAGE PERFORMANCE
+Because product images are a major part of this application:
+Use:
+Next.js Image optimization
+Responsive image sizes
+Lazy loading
+Proper dimensions
+Compressed assets
+Avoid loading 4–5 large original images simultaneously when unnecessary.
+53. SEO
+Public product pages should support:
+Title
+Description
+Canonical URL
+Open Graph metadata
+Product-specific metadata
+Product URLs should be readable.
+Example:
+/products/flower-pot-big
+rather than:
+/products/839292
+54. ACCESSIBILITY
+The application should provide:
+Semantic HTML
+Keyboard navigation
+Accessible buttons
+Form labels
+Appropriate contrast
+Focus states
+Alt text for product images
+Screen-reader-friendly status indicators
+Accessibility must not destroy the approved visual design.
+55. UI COMPONENT ARCHITECTURE
+Reusable components should be created for repeated UI patterns.
+Example:
+components/
+├── ui/
+├── layout/
+├── navigation/
+├── products/
+├── requests/
+├── forms/
+├── admin/
+└── shared/
+Do not duplicate the same card/button/table implementation across every page.
+56. DESIGN SYSTEM IMPLEMENTATION
+The approved Kanna design system must be converted into reusable tokens/components.
+Example:
+Colors
+Typography
+Spacing
+Border radius
+Shadows
+Buttons
+Cards
+Inputs
+Badges
+Tables
+Navigation
+The UI reference establishes a premium visual direction with navy/orange/cream styling and rounded components.
+57. BORDER RADIUS
+The project intentionally avoids sharp UI.
+Cards/buttons should use the approved rounded treatment.
+The original design direction specified approximately:
+20–30% visual rounding
+Implementation should follow the actual approved screen rather than blindly applying one radius to every component.
+58. AI DEVELOPMENT CONSTRAINT
+Google Antigravity must not invent a new UI.
+Before implementing each screen:
+1. Read PRD
+2. Read TRD
+3. Read relevant UI screen
+4. Identify exact components
+5. Implement
+6. Connect real data
+7. Test
+8. Compare visually
+9. Fix
+59. AI MUST NOT
+The AI must not:
+❌ Add Supabase
+❌ Add Firebase
+❌ Add Razorpay
+❌ Add OTP
+❌ Add unnecessary APIs
+❌ Invent business rules
+❌ Create separate Search page
+❌ Create separate Categories page
+❌ Change request status logic
+❌ Deduct inventory on request submission
+❌ Hardcode ₹3,000
+❌ Hardcode product prices
+❌ Replace approved UI with generic AI UI
+❌ Add unnecessary features
+60. AI IMPLEMENTATION PRIORITY
+If there is a conflict:
+Priority 1
+Confirmed Client Requirement
+Priority 2
+Approved UI Design
+Priority 3
+PRD
+Priority 4
+TRD
+Priority 5
+Technical Best Practice
+Priority 6
+AI Assumption
+AI assumption should always be the last resort.
+If something is not specified, mark it as an open question rather than inventing it.
+61. TESTING REQUIREMENTS
+Testing should cover:
+Authentication
+Customer signup
+Customer login
+Google login
+Admin login
+Unauthorized access
+Products
+Add
+Edit
+Delete
+Search
+Filter
+Sort
+Images
+Price
+Stock
+Requests
+Add product
+Quantity
+Minimum value
+Submit
+Request ID
+Status
+Cancellation
+Inventory
+New → no deduction
+Under Review → no deduction
+Accepted → deduction
+Cancelled after Accepted → restore
+Admin
+Dashboard
+Requests
+Customers
+Inventory
+Settings
+62. CRITICAL TEST CASE
+This test is mandatory.
+Product Stock = 10
+Customer Request = 4
+Request Status:
+NEW
+Expected Stock:
+10
+Admin → UNDER_REVIEW
+Expected Stock:
+10
+Admin → ACCEPTED
+Expected Stock:
+6
+Admin → COMPLETED
+Expected Stock:
+6
+If cancelled after acceptance:
+Expected Stock:
+10
+63. SECOND CRITICAL TEST
+Minimum request value:
+Configured Minimum = ₹3,000
+Request Total = ₹2,999
+Expected:
+Submission blocked
+Then:
+Request Total = ₹3,000
+Expected:
+Submission allowed
+Then admin changes:
+Minimum = ₹5,000
+A ₹3,000 request must now be blocked.
+This proves that the rule is actually dynamic.
+64. TECHNICAL DEFINITION OF DONE
+A feature is complete only when:
+UI
++
+Frontend Logic
++
+Backend Logic
++
+Database
++
+Validation
++
+Authorization
++
+Error Handling
++
+Responsive Design
++
+Testing
+are all completed.
+65. TRD FINAL ARCHITECTURE
+┌───────────────────────────────────────┐
+│          KANNANPYROPARK.IN            │
+└───────────────────┬───────────────────┘
+                    │
+                    ↓
+             ┌─────────────┐
+             │   Next.js   │
+             │ App Router  │
+             └──────┬──────┘
+                    │
+          ┌─────────┴─────────┐
+          ↓                   ↓
+   Customer Interface    Admin Interface
+          │                   │
+          └─────────┬─────────┘
+                    ↓
+           Server Actions /
+            Route Handlers
+                    ↓
+             Business Logic
+                    ↓
+                 Prisma
+                    ↓
+              PostgreSQL
+                    │
+       ┌────────────┼────────────┐
+       ↓            ↓            ↓
+    Products     Requests    Inventory
+       │            │            │
+       └────────────┼────────────┘
+                    ↓
+               Notifications
+External:
+Google OAuth
+🔒 TRD STATUS
+Technical Area
+Status
+Frontend
+🟢 Locked
+Backend direction
+🟢 Locked
+Database
+🟢 PostgreSQL
+ORM
+🟢 Prisma
+Validation
+🟢 Zod
+Customer Auth
+🟢 Mobile + Password / Google
+Admin Auth
+🟢 Username + Password
+OTP
+🔴 Not V1
+Payment Gateway
+🔴 Not V1
+Supabase
+🔴 Not V1
+Firebase
+🔴 Not V1
+Product Images
+🟢 Multiple
+Request Logic
+🟢 Locked
+Inventory Logic
+🟢 Locked
+Domain
+🟢 kannanpyropark.in
+Hosting
+🟡 Deployment phase
+Production DB hosting
+🟡 Deployment phase
+🔥 One thing da mawa
+Now our documentation chain is becoming solid:
+01_PRD
+   ↓
+WHAT are we building?
+   ↓
+02_TRD
+   ↓
+HOW will the system technically work?
+   ↓
+03_UI_UX_DESIGN
+   ↓
+WHAT exactly should each screen look/behave like?
+   ↓
+04_APPLICATION_FLOW
+   ↓
+HOW does the user/system move between states?
+   ↓
+05_DATABASE_SCHEMA
+   ↓
+HOW is every piece of data stored and related?
+   ↓
+06_DEVELOPMENT_ROADMAP
+   ↓
+WHAT do we build first → next → last?
+   ↓
+07_AI_ENGINEERING_HANDBOOK
+   ↓
+HOW should Antigravity behave while building it?

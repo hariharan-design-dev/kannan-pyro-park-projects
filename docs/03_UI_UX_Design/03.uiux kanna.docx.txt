@@ -1,0 +1,1006 @@
+03 — UI/UX DESIGN DOCUMENT
+Kanna Fire Works — V1.0
+Document: Kanna Fire Works UI/UX Design Specification
+Version: 1.0
+Status: Approved Design Reference
+Purpose: Exact UI implementation reference
+Development Tool: Google Antigravity
+1. DESIGN IMPLEMENTATION RULE
+This is the most important rule in this document:
+The approved UI screens are the source of truth for visual implementation.
+Antigravity must not redesign the interface while converting the design into code.
+The implementation must preserve:
+Layout
+Spacing
+Component hierarchy
+Navigation
+Typography
+Colors
+Card treatment
+Button treatment
+Image positioning
+Icons
+Visual hierarchy
+Responsive behavior
+Interaction patterns
+The uploaded Kanna UI screen document is the primary visual reference.
+2. OVERALL DESIGN DIRECTION
+Kanna should feel:
+Premium + Festive + Trustworthy + Sivakasi-rooted + Modern
+The visual language combines:
+Premium ecommerce
+        +
+Fireworks identity
+        +
+Indian cultural subtlety
+        +
+Modern product interface
+The design should not feel like a generic ecommerce template.
+3. DESIGN PERSONALITY
+Primary characteristics
+Premium
+Clean
+Cinematic where imagery is used
+Spacious
+Editorial
+Festive
+Trust-oriented
+Modern
+Product-focused
+Avoid
+❌ Generic ecommerce template
+❌ Excessive decoration
+❌ Excessive Krishna imagery
+❌ Sharp square UI
+❌ Overcrowded layouts
+❌ Excessive gradients
+❌ Glassmorphism
+❌ Neumorphism
+❌ Generic AI SaaS appearance
+4. BRAND VISUAL LANGUAGE
+Kanna's visual identity should use:
+Navy
+Orange
+Cream / Off-white
+Gold / Warm accent
+Neutral dark text
+Soft gray
+The earlier design-system reference specifies:
+Primary   #FF6A00
+Secondary #002D72
+Accent    #F7C04A
+Dark      #1A1A1A
+Gray      #6B7280
+Light     #F7F8FA
+Success   #16A34A
+Warning   #F59E0B
+Error     #DC2626
+These values are present in the project design-system reference.
+5. TYPOGRAPHY
+The design-system reference specifies:
+Poppins
+Use for:
+Headings
+Navigation
+Buttons
+Product names
+UI labels
+Dashboard headings
+Weights:
+Regular
+Medium
+SemiBold
+Bold
+Noto Sans
+Use for:
+Supporting text
+Descriptions
+Form text
+Secondary information
+The reference design system explicitly identifies Poppins and Noto Sans.
+6. BORDER RADIUS
+The project intentionally avoids harsh sharp edges.
+Available radius levels:
+8px
+12px
+16px
+20px
+24px
+The overall visual direction should lean toward the 20–30% rounded feel we finalized, while individual components can use smaller radii where appropriate.
+The design-system reference explicitly includes 8, 12, 16, 20 and 24px radius levels.
+7. BUTTON SYSTEM
+Primary button:
+Orange background
+White text
+Rounded corners
+Secondary:
+Navy background
+White text
+Rounded corners
+Outline:
+Transparent/light background
+Navy/orange border
+Text button:
+No heavy container
+Clear interaction affordance
+Buttons should have:
+Clear hover state
+Clear disabled state
+Appropriate touch area
+Consistent icon positioning
+The reference design system explicitly defines Primary, Secondary, Outline and Text buttons.
+8. CARD SYSTEM
+Cards are an important visual language throughout Kanna.
+Cards should have:
+Soft rounded corners
+Clean background
+Subtle border/shadow
+Consistent internal spacing
+Clear hierarchy
+Product cards should prioritize:
+Image
+↓
+Product name
+↓
+Price
+↓
+Availability / supporting info
+↓
+Add to List
+The design system includes product card examples with product images, names, prices and Add to List controls.
+9. CUSTOMER NAVIGATION
+Public / Landing Navigation
+The landing page uses a brand-oriented navigation/header.
+Primary navigation includes the project's approved public navigation and CTA.
+The design reference shows:
+Kanna PYRO PARKS
+Products
+Categories
+About Us
+Why Kanna
+Contact
+Login / Register
+The landing screen reference establishes this structure.
+10. LOGGED-IN CUSTOMER NAVIGATION
+After authentication, the experience changes toward shopping/product discovery.
+The customer should not continue to experience the landing-page navigation as the primary interaction model.
+The logged-in experience should prioritize:
+Products
+Search
+Request List / Cart
+My Requests
+Account
+This follows the reduced-click UX direction we finalized.
+11. IMPORTANT NAVIGATION PRINCIPLE
+Search is NOT a page.
+Search belongs inside the Products page.
+Flow:
+Home
+ ↓
+Products
+ ↓
+Search / Filter / Sort
+ ↓
+Find Product
+ ↓
+Product Details
+ ↓
+Add to List
+We do not create:
+/products/search
+just for search.
+This preserves the UX decision to reduce unnecessary navigation.
+12. CATEGORIES DECISION
+The earlier concept had a dedicated Categories page.
+We subsequently decided that it does not provide enough value because:
+Products page
++
+Search
++
+Filter
++
+Sort
+already gives users enough product discovery functionality.
+Therefore:
+No standalone customer Categories page in V1.
+Categories remain a product filtering/data classification mechanism, not a mandatory standalone page.
+13. CUSTOMER SCREEN INVENTORY
+The approved customer experience contains the following major screens:
+01 — Landing Page
+02 — Products
+03 — Product Details
+04 — Order List / Request Cart
+05 — My Requests
+06 — Request Details
+07 — Login
+08 — Register
+09 — Request Success
+10 — Footer / Shared Website Elements
+The uploaded screen references show the shopping flow from Products → Product Details → Request List → My Requests → Request Details and authentication/success states.
+14. LANDING PAGE
+The landing page is the brand storytelling experience.
+Its responsibility is not to behave like the logged-in shopping dashboard.
+Core structure:
+Header
+ ↓
+Hero
+ ↓
+Brand / Why Kanna
+ ↓
+Featured Products
+ ↓
+Supporting brand content
+ ↓
+Contact
+ ↓
+Final CTA
+ ↓
+Footer
+Hero
+The earlier visual concept included Krishna imagery and fireworks to create a premium visual introduction.
+However, based on the later client direction:
+Kanna's organization/brand identity must be the primary focus.
+Therefore Krishna should be used as a supporting visual language, not as the primary business message.
+15. KRISHNA VISUAL RULE
+Krishna visuals are not a global background decoration.
+Use them selectively in areas where products are not the primary focus, such as:
+Landing visual storytelling
+Authentication
+Success states
+Footer
+Decorative brand moments
+Avoid placing Krishna artwork behind:
+Product cards
+Product tables
+Inventory tables
+Request tables
+Forms containing dense data
+This maintains product clarity.
+16. PRODUCTS PAGE
+The Products page is the main shopping/discovery interface.
+Structure:
+Logged-in Header
+ ↓
+Page Title
+ ↓
+Search
+ ↓
+Filters
+ ↓
+Sort
+ ↓
+Product Count / Results
+ ↓
+Product Grid
+ ↓
+Pagination
+The design reference shows a product grid with search/filter controls, sorting and product cards.
+17. PRODUCTS SEARCH
+Search should be visually accessible near the product listing.
+Example:
+Search products...
+Search should help users find products by relevant product information.
+No separate search screen.
+18. PRODUCTS FILTERS
+Filters can include:
+Category
+Price Range
+Availability
+Brand
+However, only filters approved in the final design should be implemented.
+The reference product UI includes category, price, brand and availability filtering.
+19. SORTING
+The Products page includes sorting.
+Example:
+Sort by:
+Popular
+Additional options can be supported if included in the final implementation requirements.
+20. PRODUCT CARD
+Every product card should clearly communicate:
+Product Image
+Product Name
+Price
+Availability / supporting information
+Add to List
+The product card should never become visually overloaded.
+21. PRODUCT DETAILS
+The Product Details screen should prioritize the product.
+Layout:
+Image Gallery
+        +
+Product Information
+Product information includes:
+Product Name
+Price
+Availability
+Product Type
+Packing
+Shots
+Brand
+Category
+Description
+Quantity
+Add to List
+The reference design explicitly shows these information groups.
+22. MULTIPLE PRODUCT IMAGES
+Each product supports multiple images.
+The approved product-detail direction uses:
+Main Image
++
+Thumbnail Gallery
+The project requirement is to support multiple product views/camera angles.
+Therefore:
+Image 1 — Primary
+Image 2 — Angle
+Image 3 — Detail
+Image 4 — Additional view
+The exact number should remain flexible in the database, while the UI supports multiple images.
+23. PRODUCT INFORMATION SECTIONS
+Product details can use expandable sections for:
+More Information
+Safety Instructions
+Reviews
+This prevents the page from becoming unnecessarily long.
+The reference screen explicitly uses expandable information sections.
+24. REQUEST LIST / CART
+This is not a payment cart.
+The correct mental model is:
+Request List / Request Cart
+Customer:
+Select Product
+ ↓
+Set Quantity
+ ↓
+Add to List
+ ↓
+Review List
+ ↓
+Submit Request
+The reference UI explicitly describes the list as a request-only flow and states that the team will contact the customer to confirm availability, price and delivery.
+25. REQUEST CART CONTENT
+Each item should display:
+Product
+Price
+Quantity
+Subtotal
+Remove
+Then:
+Estimated Total
+The customer can:
+Increase quantity
+Decrease quantity
+Remove item
+Clear list
+Submit request
+26. MINIMUM REQUEST VALUE
+The request list should clearly communicate the minimum request requirement.
+Current configured minimum:
+₹3,000
+But this value must come dynamically from the admin settings/database.
+Never hardcode it in the UI.
+27. REQUEST DISCLAIMER
+The request interface should make it clear:
+This is a request only.
+The design reference communicates that the team will contact the customer to confirm availability, price and delivery.
+This is important because the site is not a payment checkout system.
+28. MY REQUESTS
+The My Requests experience is intentionally card-based.
+Each card should show:
+Request ID
+Date
+Number of Items
+Estimated Total
+Status
+View Details
+The design reference explicitly uses this compact card structure.
+This avoids creating an unnecessarily long request-history page.
+29. REQUEST STATUS
+Customer-facing statuses should be understandable.
+Current flow:
+New Request
+      ↓
+Under Review
+      ↓
+Accepted
+      ↓
+Completed
+Cancellation can occur according to the business rules defined in the PRD/TRD.
+The UI status badge should be visually distinguishable without relying only on color.
+30. REQUEST DETAILS
+Request Details should show:
+Request ID
+Status
+Items
+Quantity
+Price
+Subtotal
+Total
+Request Date
+Customer information where appropriate
+Important note
+The reference screen demonstrates the Request ID, status, items, total and request date structure.
+31. LOGIN
+Customer login supports:
+Mobile Number
+Password
+and:
+Continue with Google
+The approved UI reference shows the split authentication layout with a visual area and form area.
+Important:
+No OTP flow in V1.
+32. REGISTER
+Customer registration contains:
+Name
+Mobile Number
+Full Address
+Password
+Confirm Password
+The full address is intentionally treated as one complete address field rather than multiple address fragments.
+33. AUTHENTICATION VISUAL STYLE
+Authentication screens can use subtle Kanna cultural decoration.
+Use:
+Krishna artwork / line art
+Festive decorative details
+Premium empty space
+But the form itself must remain highly readable.
+34. REQUEST SUCCESS
+After successfully submitting a request:
+Success Illustration
+ ↓
+Request Submitted
+ ↓
+Confirmation message
+ ↓
+Request ID
+ ↓
+Go to My Requests
+The success screen should feel celebratory but not overwhelming.
+The approved reference uses a success illustration, confirmation message and navigation to My Requests.
+35. CONTACT SECTION
+The contact section prioritizes:
+Location
+The map/location must have strong visual prominence.
+Alongside it:
+Mobile Number
+Email
+WhatsApp
+Facebook
+Instagram
+YouTube
+The customer's later feedback specifically shifted emphasis toward the map/location rather than making email the dominant element.
+36. FOOTER
+Footer is a reusable global component.
+It contains:
+Kanna PYRO PARKS
+Brand description
+Social media
+Quick links
+Customer-related links
+Contact information
+Copyright
+Subtle Krishna line art
+The reference design uses a dark footer with brand, navigation columns, social links and subtle Krishna line-art decoration.
+37. ADMIN EXPERIENCE
+The admin interface is intentionally different from the customer shopping experience.
+Customer:
+Center-oriented navigation
+Product discovery
+Visual browsing
+Cards
+Admin:
+Persistent left sidebar
+Dense information
+Tables
+Management actions
+Dashboard metrics
+38. ADMIN NAVIGATION
+Persistent sidebar:
+Dashboard
+Products
+Order Requests
+Customers
+Inventory
+Settings
+Logout
+The admin screen reference explicitly uses this sidebar structure.
+39. ADMIN LOGIN
+Admin authentication:
+Username
+Password
+No Google authentication.
+No customer authentication flow.
+The admin login is visually aligned with the Kanna admin design language.
+40. ADMIN DASHBOARD
+The dashboard provides an immediate operational overview.
+Primary metrics:
+Total Requests
+New Requests
+Confirmed
+Completed
+Additional operational indicators:
+Total Products
+Low Stock
+Out of Stock
+The dashboard reference uses metric cards and a Recent Requests section.
+41. RECENT REQUESTS
+Dashboard should show a compact request overview.
+Columns / information:
+Request ID
+Customer
+Items
+Total
+Status
+A:
+View All
+action leads to the full request-management interface.
+42. ADMIN PRODUCTS
+Products is the central product-management workspace.
+It should contain:
+Search
+Add Product
+Product Table
+Table structure:
+Product
+Category
+Price
+Stock
+Status
+Actions
+The reference design explicitly uses this table structure.
+43. ADD PRODUCT
+The Add Product screen/form must support:
+Product Name
+Category
+Description
+Specifications
+Price
+Stock
+Multiple Product Images
+Status
+Images must support multiple uploads because Product Details requires a gallery.
+44. EDIT PRODUCT
+Admin can edit:
+Name
+Category
+Description
+Specifications
+Price
+Stock
+Images
+Status
+Image management should support:
+Upload
+Delete
+Replace
+Reorder
+Primary image
+45. PRODUCT SEARCH IN ADMIN
+Admin Products should include search directly in the Products page.
+No separate category-management page is required for customer discovery.
+The product management screen remains the central workspace.
+46. ORDER REQUESTS
+Order Requests is the admin's operational workspace.
+It should support:
+All Requests
+New Requests
+Under Review
+Accepted
+Completed
+Cancelled
+The screen uses tabs/status filtering and a data table.
+47. ADMIN REQUEST TABLE
+Information:
+Request ID
+Customer
+Items
+Total
+Date
+Status
+Actions
+The admin can open an individual request.
+48. ADMIN REQUEST DETAIL
+Admin can:
+View customer
+View products
+View quantities
+View request total
+View request ID
+View current status
+Update status
+Contact customer
+Communication:
+Phone
+WhatsApp
+49. CUSTOMER MANAGEMENT
+Customer screen contains:
+Search Customers
+Name
+Phone
+Total Requests
+Status
+The admin can open a customer to inspect relevant request history.
+The reference admin UI includes a searchable customer table.
+50. INVENTORY
+Inventory provides a clear operational view.
+Summary cards:
+Total Products
+Low Stock
+Out of Stock
+Total Stock
+Product inventory table:
+Product
+Stock
+Status
+The approved reference explicitly uses these inventory metrics.
+51. INVENTORY BEHAVIOR
+Important UI rule:
+Request Created
+→ Stock unchanged
+Request Under Review
+→ Stock unchanged
+Request Accepted
+→ Stock decreases
+Request Completed
+→ Stock remains decreased
+Accepted Request Cancelled
+→ Stock restored
+This is a functional rule from the TRD, not merely a visual state.
+52. SETTINGS
+Instead of creating separate top-level admin navigation entries for every website-control feature, these are grouped under:
+Settings
+Settings contains:
+General
+Website
+Banners
+Offers
+Notifications
+Contact & Social
+Account
+This follows the UX simplification we finalized.
+53. WEBSITE SETTINGS
+Admin should be able to control website-impacting content from Settings.
+Examples:
+Store information
+Website content
+Brand information
+Contact details
+Social links
+54. BANNERS
+Admin can manage:
+Create banner
+Edit banner
+Enable / Disable banner
+Update banner image
+Update banner content
+These are website-content controls, therefore they remain under Settings.
+55. OFFERS
+Admin can manage:
+Create Offer
+Edit Offer
+Activate
+Deactivate
+Offers should be dynamic rather than hardcoded.
+56. NOTIFICATIONS
+Only the required notification types should exist in V1.
+Admin
+New Customer Request
+Customer
+Request Status Updated
+Avoid building a complex notification center unnecessarily.
+57. CONTACT & SOCIAL SETTINGS
+Admin should be able to update:
+Phone
+Email
+Full Address
+Map
+WhatsApp
+Facebook
+Instagram
+YouTube
+These values should dynamically update the public website.
+58. ACCOUNT SETTINGS
+Admin account settings should be kept separate from public website content.
+Possible controls:
+Admin username
+Password
+Account/session controls
+59. CUSTOMER RESPONSIVE BEHAVIOR
+Desktop-first design must be translated into mobile without destroying hierarchy.
+On mobile:
+Desktop navigation
+      ↓
+Mobile navigation
+Product grid:
+4 columns
+ ↓
+2 columns
+ ↓
+1 column
+depending on viewport.
+Filters can become:
+Filter button
+ ↓
+Drawer / Sheet
+rather than permanently consuming screen width.
+60. ADMIN RESPONSIVE BEHAVIOR
+Desktop:
+Sidebar + Content
+Mobile:
+Sidebar
+ ↓
+Collapsible / Drawer navigation
+Tables should not simply overflow the entire page.
+Use:
+Responsive table strategy
+Horizontal scroll where appropriate
+Card transformation for dense datasets where useful
+61. IMAGE RULE
+Product images are content, not decoration.
+Therefore:
+Product image
+→ must remain clear
+→ must maintain aspect ratio
+→ must not be cropped unpredictably
+Marketing images can use controlled cropping.
+Product images should prioritize accurate product representation.
+62. LINE ART RULE
+Krishna line art is a brand accent system.
+It should:
+Remain subtle
+Never compete with products
+Never obstruct content
+Use consistent stroke language
+Appear primarily in non-product-focused areas
+The earlier design reference establishes a consistent Krishna line-art style across decorative illustrations.
+63. SPACING PRINCIPLE
+Use generous spacing around:
+Page headings
+Sections
+Cards
+Forms
+Tables
+Images
+CTA blocks
+Avoid compressing everything merely to fit more information on screen.
+Premium feeling comes partly from controlled whitespace.
+64. COMPONENT REUSE
+The following must be reusable:
+Button
+Input
+Search
+Select
+Card
+Product Card
+Status Badge
+Modal
+Dialog
+Toast
+Pagination
+Table
+Tabs
+Header
+Footer
+Sidebar
+Empty State
+Loading State
+65. UI STATES
+Every interactive component must consider:
+Default
+Hover
+Focus
+Active
+Disabled
+Loading
+Success
+Error
+Empty
+For example:
+Add to List
+Default
+ ↓
+Loading
+ ↓
+Added
+66. STATUS BADGES
+Statuses should use both:
+Text
++
+Visual distinction
+Do not rely on color alone.
+Example:
+New Request
+Under Review
+Accepted
+Completed
+Cancelled
+67. ERROR STATES
+Errors must be placed close to the relevant action.
+Examples:
+Invalid mobile number
+Incorrect password
+Product unavailable
+Insufficient stock
+Minimum request value not met
+Failed to submit request
+Avoid vague:
+Something went wrong
+when a more meaningful explanation can be provided.
+68. LOADING STATES
+Do not show blank screens during data operations.
+Use appropriate:
+Skeleton
+Spinner
+Button loading state
+Table loading state
+while preserving the design system.
+69. EMPTY STATES
+Examples:
+No products found
+No requests yet
+No notifications
+No customers found
+No low-stock products
+No banners
+No offers
+Each state should explain what happened and what the user can do next.
+70. VISUAL QA REQUIREMENT
+This is mandatory before marking any screen complete.
+For each screen:
+Approved UI
+      ↓
+Implemented UI
+      ↓
+Side-by-side comparison
+      ↓
+Check:
+   Layout
+   Spacing
+   Typography
+   Colors
+   Images
+   Radius
+   Icons
+   Content hierarchy
+      ↓
+Fix differences
+      ↓
+Approve
+Antigravity should not assume that "looks close enough" is acceptable.
+71. SCREEN IMPLEMENTATION RULE
+Before coding a particular screen, Antigravity must identify:
+Screen name
+Route
+Purpose
+Reference image
+Required components
+Data required
+Interactions
+States
+Responsive behavior
+Then implementation begins.
+72. UI → CODE TRACEABILITY
+Every major screen should have a clear mapping:
+UI Screen
+   ↓
+Route
+   ↓
+Page Component
+   ↓
+Reusable Components
+   ↓
+Data Source
+   ↓
+Server Logic
+Example:
+Product Details UI
+       ↓
+/products/[slug]
+       ↓
+ProductDetailsPage
+       ↓
+ProductGallery
+ProductInfo
+QuantitySelector
+AddToListButton
+       ↓
+Product database
+73. SOURCE OF TRUTH PRIORITY
+For visual implementation:
+01
+Latest approved UI screen
+02
+Latest client feedback
+03
+Approved PRD
+04
+Approved TRD
+05
+Earlier concepts
+Older generated UI boards must not override the latest approved design.
+This is especially important because some earlier references contain concepts that were later removed or changed.
+74. IMPORTANT OUTDATED-CONCEPT RULE
+Some earlier visual references contain:
+Krishna's Journey
+Dedicated Categories page
+OTP / Forgot Password flow
+Separate website-control navigation
+These should not automatically be implemented if they conflict with the later finalized requirements.
+For example, an earlier reference includes a dedicated Categories structure and OTP-oriented forgot-password screen.
+Our latest decisions take precedence.
+75. FINAL CUSTOMER EXPERIENCE
+LANDING
+   ↓
+LOGIN / REGISTER
+   ↓
+PRODUCTS
+   ├── Search
+   ├── Filter
+   └── Sort
+        ↓
+   PRODUCT DETAILS
+        ↓
+   ADD TO LIST
+        ↓
+   REQUEST LIST
+        ↓
+   REVIEW
+        ↓
+   SUBMIT REQUEST
+        ↓
+   REQUEST SUCCESS
+        ↓
+   MY REQUESTS
+        ↓
+   REQUEST DETAILS
+76. FINAL ADMIN EXPERIENCE
+ADMIN LOGIN
+      ↓
+DASHBOARD
+      │
+      ├── PRODUCTS
+      │     └── ADD / EDIT PRODUCT
+      │
+      ├── ORDER REQUESTS
+      │     └── REQUEST DETAILS
+      │
+      ├── CUSTOMERS
+      │
+      ├── INVENTORY
+      │
+      └── SETTINGS
+            ├── General
+            ├── Website
+            ├── Banners
+            ├── Offers
+            ├── Notifications
+            ├── Contact & Social
+            └── Account
+77. UI/UX ACCEPTANCE CRITERIA
+The UI/UX implementation is considered complete only when:
+☑ Approved screen layout reproduced
+☑ Navigation matches approved flow
+☑ Design tokens implemented
+☑ Typography matches
+☑ Colors match
+☑ Radius matches
+☑ Cards match
+☑ Buttons match
+☑ Product images match placement
+☑ Multiple-image gallery works
+☑ Search exists inside Products
+☑ Categories are not unnecessarily separate
+☑ Request list is integrated into shopping flow
+☑ Request status is visible
+☑ Request ID is visible
+☑ Admin sidebar exists
+☑ Website controls are grouped in Settings
+☑ Responsive behavior implemented
+☑ Loading states implemented
+☑ Empty states implemented
+☑ Error states implemented
+☑ Visual comparison completed
+🔥 78. THE GOLDEN RULE FOR ANTIGRAVITY
+Put this right at the beginning of the UI/UX reference given to Antigravity:
+Do not redesign Kanna Fire Works. Implement the approved Kanna UI.
+When a UI screen is provided, treat it as the visual source of truth. Reproduce its layout, hierarchy, spacing, typography, colors, component shapes, imagery, navigation and interactions as accurately as possible. Do not introduce new sections, pages, navigation items, visual styles or UX patterns unless explicitly defined in the project documentation.
+That one rule will save us from a lot of AI hallucination during development da mawa. 🔥

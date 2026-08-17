@@ -1,0 +1,1219 @@
+01 — PRODUCT REQUIREMENTS DOCUMENT
+Kanna Fire Works — V1.0
+Document: Kanna Fire Works PRD
+Version: 1.0
+Status: APPROVED FOR DEVELOPMENT
+Product Type: Product Discovery + Request-Based Fireworks Platform
+Primary Market: Sivakasi, Tamil Nadu
+Domain: kannanpyropark.in
+1. PRODUCT OVERVIEW
+Kanna Fire Works is a premium digital product-discovery and request platform for a fireworks business based in Sivakasi, Tamil Nadu.
+The platform allows customers to:
+Discover fireworks products 
+Search and filter products 
+View detailed product information 
+View multiple product images 
+Select products and quantities 
+Build a request list 
+Submit a request with a minimum configurable value 
+Receive a unique Request ID 
+Track request status 
+Contact the business through phone/WhatsApp when required 
+The platform is not an online payment/e-commerce checkout system.
+The customer submits a product request to Kanna Fire Works. The business reviews the request, contacts the customer, confirms the request manually, and handles the actual purchase/shipping/shop visit offline.
+2. BUSINESS CONTEXT
+The client is a fireworks business operating in Sivakasi.
+The existing website has poor:
+Product organization 
+User flow 
+Product presentation 
+Information hierarchy 
+Navigation 
+Visual consistency 
+Shopping/request experience 
+The new platform should transform the existing experience into a premium, structured, Flipkart-like product discovery experience, while adapting the business model specifically for Kanna Fire Works.
+The goal is not to copy another e-commerce website visually.
+Instead, the system should borrow the maturity of modern e-commerce information architecture and product experience while maintaining Kanna's own brand identity.
+3. PRODUCT VISION
+Make Kanna Fire Works the easiest and most premium way for customers to discover, understand, shortlist and request fireworks products online, while keeping actual purchase confirmation offline.
+The experience should feel:
+Premium 
+Trustworthy 
+Modern 
+Easy to navigate 
+Product-focused 
+Sivakasi-rooted 
+Brand-led 
+Fast 
+Clear 
+4. PRODUCT GOALS
+Primary Goals
+G1 — Product Discovery
+Allow customers to easily discover Kanna's complete fireworks catalogue.
+G2 — Product Understanding
+Give customers enough information to understand:
+Product 
+Price 
+Images 
+Specifications 
+Quality 
+Availability 
+Related products 
+G3 — Reduce Friction
+Minimize unnecessary navigation and clicks.
+Example:
+Home
+ ↓
+Products
+ ↓
+Search / Filter / Sort
+ ↓
+Product Details
+ ↓
+Add to Request
+Search should not have a separate page.
+G4 — Request Submission
+Allow customers to build a request list and submit it without online payment.
+G5 — Admin Control
+Give the business owner control over:
+Products 
+Images 
+Prices 
+Stock 
+Requests 
+Customers 
+Website content 
+Banners 
+Offers 
+Notifications 
+Contact/social information 
+Configurable request rules 
+G6 — Seasonal Flexibility
+Fireworks prices can vary based on:
+Diwali season 
+Peak season 
+Off-season 
+Business decisions 
+Therefore prices and business rules must be editable through the admin panel.
+G7 — Maintainability
+The platform should be structured so the client can operate it without requiring developers for routine business updates.
+5. NON-GOALS
+The following are not part of V1:
+❌ Online payment
+❌ Razorpay
+❌ Stripe
+❌ SMS OTP authentication
+❌ OTP gateway
+❌ Complex notification ecosystem
+❌ Separate Categories page
+❌ Complex shipping automation
+❌ Automated delivery tracking
+❌ Automated order fulfilment
+❌ Advanced CRM
+Actual purchase/payment happens offline after the request is reviewed and confirmed.
+6. USER TYPES
+The system has two primary roles.
+1. CUSTOMER
+2. ADMIN
+7. CUSTOMER ROLE
+Customers can:
+Browse products 
+Search products 
+Filter products 
+Sort products 
+View product details 
+View multiple product images 
+Select quantities 
+Add products to request list 
+Edit request list 
+Remove products 
+Submit requests 
+View Request ID 
+View request status 
+View request history 
+View request details 
+Edit profile 
+Manage full address 
+Login using mobile/password 
+Login using Google 
+Contact Kanna through phone 
+Contact Kanna through WhatsApp 
+8. ADMIN ROLE
+Admin can:
+Login using username/password 
+View dashboard 
+Manage products 
+Add products 
+Edit products 
+Delete products 
+Manage product images 
+Manage categories through products 
+Manage price 
+Manage stock 
+Manage product status 
+View customer requests 
+Verify requests 
+Change request status 
+Confirm requests 
+Cancel requests 
+Complete requests 
+View customers 
+Manage inventory 
+Manage website settings 
+Manage banners 
+Manage offers 
+Manage notifications 
+Manage contact information 
+Manage social media links 
+Manage configurable minimum request value 
+Manage account information 
+9. CUSTOMER INFORMATION
+During registration, the customer provides:
+Full Name
+Mobile Number
+Full Address
+Password
+Confirm Password
+Address
+Address is intentionally stored as a single full-address field, rather than forcing users to fill multiple address fields.
+Example:
+7/360, Barathi Nagar,
+Valluvar Street,
+Virudhunagar,
+Tamil Nadu 626123
+10. AUTHENTICATION
+10.1 Customer Login
+Customer has two login options:
+Mobile Number + Password
+OR
+Google Login
+Mobile Login
+Mobile Number
++
+Password
+↓
+Authenticate
+↓
+Customer Account
+Google Login
+Continue with Google
+↓
+Google Authentication
+↓
+Customer Account
+10.2 Customer Signup
+Name
+Mobile Number
+Full Address
+Password
+Confirm Password
+The account should be created after successful validation.
+10.3 Google First-Time User
+If a Google user does not yet have the required customer profile information:
+Google Login
+ ↓
+Create / identify account
+ ↓
+Collect missing profile information
+ ↓
+Mobile Number
+Full Address
+ ↓
+Complete Account
+11. ADMIN AUTHENTICATION
+Admin authentication is intentionally separate from customer authentication.
+Username
+Password
+Admin does not use:
+Google login 
+Mobile OTP 
+Admin authentication must be protected with proper authorization.
+12. PRODUCT CATALOGUE
+The product catalogue is the core of the platform.
+Customers should be able to browse a large number of fireworks products without feeling overwhelmed.
+The system should support dynamic product addition from the admin panel.
+The client does not need to finalize all products before development.
+Products can be manually added after the platform is complete.
+13. PRODUCT CATEGORIES
+The initial category structure comes from the client's earlier product information and may evolve.
+Example categories include:
+One Sound Crackers
+Ground Chakkars
+Flower Pots
+Atom Bomb
+Bijili
+Kids Special
+Sparklers
+Twinkling Star
+Fancy Novelties
+Repeating Shots
+Garland Crackers
+Mega Aerial Fancy
+Mini Aerial Fancy
+Fountains
+Colour Matches
+Magic Pencil
+Peacock
+Paper Bomb
+Rocket
+Family Packs
+Gift Boxes
+The product/category structure must remain flexible because the client may change categories later.
+The uploaded design reference also contains a large example category list, confirming that the catalogue is expected to be broad and dynamically managed. 
+14. CATEGORY PAGE DECISION
+A separate customer-facing Categories page is NOT required for V1.
+Reason:
+The Products page already provides:
+Search 
+Filters 
+Sort 
+Product listing 
+Category filtering 
+Therefore:
+Home
+ ↓
+Products
+ ↓
+Search / Filter / Sort
+ ↓
+Product
+is more efficient than:
+Home
+ ↓
+Categories
+ ↓
+Category
+ ↓
+Products
+This decision reduces unnecessary clicks.
+15. PRODUCTS PAGE
+The Products page must include:
+Search
+Filters
+Sort
+Product Cards
+Product Images
+Product Name
+Price
+Availability / Status
+Add to Request
+Customers should be able to:
+Search 
+Filter 
+Sort 
+Open product details 
+Add products to request 
+Continue browsing 
+The approved design reference includes the product listing with search, category/filter controls, price range, availability and product cards. 
+16. SEARCH
+Search is a Products page feature.
+There is no separate search page.
+Example:
+Products
+ ├── Search products...
+ ├── Filters
+ ├── Sort
+ └── Product Grid
+Search should support product discovery based on relevant product information such as product name/category.
+17. FILTERING
+Product filtering should be available directly inside the Products experience.
+Possible filters include:
+Category 
+Price range 
+Availability 
+Other relevant product attributes 
+Filters should be driven by actual database data rather than hardcoded values.
+18. SORTING
+The Products page should provide sorting options.
+Examples:
+Popular
+Price: Low → High
+Price: High → Low
+Newest
+Exact final options can be refined during implementation if required by the approved UI.
+19. PRODUCT CARD
+Each product card should support the approved visual design.
+Typical information:
+Product Image
+Product Name
+Price
+Availability
+Add to Request
+The UI reference uses product cards with product imagery, title, price and request/list actions. 
+20. PRODUCT DETAILS
+The Product Details page must provide enough information for a customer to understand the product before requesting it.
+Required areas:
+Product Image Gallery
+Product Name
+Price
+Availability
+Description
+Specifications
+Category
+Quantity
+Add to Request
+Related Products
+21. PRODUCT IMAGE SYSTEM
+Products must support multiple images.
+The client wants multiple camera angles/product views.
+Example:
+Product
+├── Main Image
+├── Image 02
+├── Image 03
+├── Image 04
+└── Additional Images if required
+Admin must be able to:
+Upload 
+Replace 
+Delete 
+Reorder 
+Set primary image 
+The uploaded UI reference already shows a product-details gallery with thumbnails and a large product image. 
+22. PRODUCT PRICE
+Every product must have an editable price.
+Pricing is not static.
+The client may change prices according to:
+Season 
+Demand 
+Diwali 
+Stock 
+Business decisions 
+Therefore:
+Product price must never be hardcoded into the frontend.
+Admin should update it through the admin panel.
+23. PRODUCT INVENTORY
+Each product must support inventory data.
+Example:
+Product
+Stock Quantity
+Stock Status
+Possible states:
+In Stock
+Low Stock
+Out of Stock
+The approved admin design already includes inventory metrics and product stock status. 
+24. REQUEST MODEL
+The platform does not process an online sale.
+Instead:
+Customer
+ ↓
+Select Products
+ ↓
+Create Request
+ ↓
+Submit Request
+ ↓
+Request ID
+ ↓
+Admin Review
+ ↓
+Customer Contact
+ ↓
+Manual Confirmation
+ ↓
+Offline Purchase
+The request is the bridge between the website and the client's offline business.
+25. REQUEST LIST / CART
+The customer can add products into a request list.
+The request list should support:
+Product 
+Quantity 
+Price 
+Remove 
+Edit quantity 
+Total items 
+Estimated total 
+The customer can continue shopping and return to the request list.
+26. REQUEST EDITING
+Before final submission, customer must be able to:
+Increase quantity
+Decrease quantity
+Remove product
+Review products
+Continue shopping
+This avoids unnecessary new requests and unnecessary navigation.
+27. MINIMUM REQUEST VALUE
+The minimum request value is:
+₹3,000
+But ₹3,000 must NOT be hardcoded.
+It must be configurable from Admin Settings.
+Example:
+Admin Settings
+ ↓
+Minimum Request Value
+ ↓
+₹3,000
+Later the client can change it to:
+₹2,500
+₹3,500
+₹5,000
+without changing application code.
+28. REQUEST VALIDATION
+When customer attempts to submit:
+Total < configured minimum
+        ↓
+Block submission
+        ↓
+Show clear message
+If:
+Total >= configured minimum
+        ↓
+Allow submission
+The customer should be told clearly why submission is blocked.
+29. REQUEST ID
+Every successfully submitted request must receive a unique Request ID.
+Example:
+KFW-1024
+The Request ID should be visible:
+After submission 
+In My Requests 
+In Request Details 
+In Admin Requests 
+In notifications 
+The Request ID is the main reference between customer and Kanna.
+30. REQUEST STATUS SYSTEM
+The approved V1 status system is:
+NEW REQUEST
+      ↓
+UNDER REVIEW
+      ↓
+ACCEPTED
+      ↓
+COMPLETED
+Alternative cancellation path:
+NEW REQUEST
+      ↓
+CANCELLED
+or:
+UNDER REVIEW
+      ↓
+CANCELLED
+31. STATUS DEFINITIONS
+New Request
+Customer has successfully submitted the request.
+Inventory:
+NO CHANGE
+Under Review
+Admin has started reviewing the request.
+Admin may:
+Check products 
+Check quantities 
+Check availability 
+Review customer 
+Contact customer 
+Inventory:
+NO CHANGE
+Accepted
+Admin has verified the request and confirmed it with the customer.
+Inventory:
+REDUCE STOCK
+This is the exact point where inventory is deducted.
+Completed
+The actual purchase/request process has been completed.
+Inventory:
+NO ADDITIONAL CHANGE
+Cancelled
+The request is no longer active.
+If inventory was previously deducted because the request was accepted:
+Restore inventory
+If the request was cancelled before inventory deduction:
+No inventory change
+32. INVENTORY TRANSACTION RULE
+This is a critical business rule.
+NEW REQUEST
+→ No stock deduction
+UNDER REVIEW
+→ No stock deduction
+ACCEPTED
+→ Deduct stock
+COMPLETED
+→ No additional deduction
+CANCELLED before Accepted
+→ No stock restoration
+CANCELLED after Accepted
+→ Restore previously deducted stock
+Inventory operations must be transaction-safe to prevent incorrect stock counts.
+33. CUSTOMER REQUEST HISTORY
+Customer should have a My Requests experience.
+Each request card should show relevant information such as:
+Request ID
+Number of Items
+Total Value
+Request Date
+Status
+View Details
+The approved design uses request cards with Request ID, items, total, date and status. 
+34. REQUEST DETAILS
+Customer should be able to open a request and see:
+Request ID
+Status
+Request Date
+Requested Products
+Quantity
+Product Price
+Total
+Customer Details
+Address
+Relevant request message
+The page should communicate that:
+Kanna Fire Works will contact the customer to confirm the request.
+35. REQUEST SUCCESS
+After successful request submission:
+Request Submitted
+        ↓
+Request ID displayed
+        ↓
+Confirmation message
+        ↓
+Go to My Requests
+The design reference includes a dedicated request-success screen with confirmation messaging and navigation to the request history. 
+36. ADMIN DASHBOARD
+The Admin Dashboard should provide a quick overview of the business.
+Expected information:
+Total Requests
+New Requests
+Accepted / Confirmed
+Completed
+Also useful:
+Recent Requests
+Product Count
+Low Stock
+Out of Stock
+Total Stock
+The approved admin UI includes dashboard metric cards and a recent request list. 
+37. ADMIN PRODUCT MANAGEMENT
+Admin must have full control over products.
+Products
+├── Search
+├── Add Product
+├── Edit Product
+├── Delete Product
+├── Manage Images
+├── Update Price
+├── Update Stock
+└── Change Product Status
+Product table should provide:
+Product
+Category
+Price
+Stock
+Status
+Actions
+The approved design contains this product-management structure. 
+38. ADD PRODUCT
+The client specifically requires manual product addition.
+Add Product form must support at minimum:
+Product Name
+Category
+Price
+Stock
+Description
+Specifications
+Product Images
+Product Status
+Because the product system supports multiple images, the form must support multiple image uploads.
+39. ADMIN REQUEST MANAGEMENT
+Admin should have:
+All Requests
+New Request
+Under Review
+Accepted
+Completed
+Cancelled
+Each request should show:
+Request ID
+Customer
+Items
+Total
+Date
+Status
+Actions
+The approved admin reference shows request filtering/tabs and request tables. 
+40. ADMIN REQUEST VERIFICATION
+Admin receives a notification when a customer submits a new request.
+Admin opens the request and reviews:
+Customer
+Mobile
+Address
+Products
+Quantities
+Price
+Total
+Stock
+Admin then contacts the customer.
+Communication channels:
+📞 Phone
+💬 WhatsApp
+41. ADMIN REQUEST ACTIONS
+Admin can:
+Open Request
+Mark Under Review
+Accept
+Cancel
+Mark Completed
+The system should prevent invalid transitions where necessary.
+42. CUSTOMER MANAGEMENT
+Admin can view customer information.
+Customer records should include:
+Name
+Mobile
+Address
+Email if available
+Total Requests
+Account Status
+Admin can view customer request history.
+43. INVENTORY MANAGEMENT
+Admin inventory experience should show:
+Total Products
+Low Stock
+Out of Stock
+Total Stock
+And product-level inventory:
+Product
+Current Stock
+Stock Status
+Inventory is automatically updated only when an admin accepts a request.
+44. WEBSITE SETTINGS
+Settings should centralize website/business controls that directly affect the customer-facing website.
+The previously discussed settings structure includes:
+Website
+Banners
+Offers
+Notifications
+Contact & Social
+Account
+This avoids unnecessary separate navigation items for website controls.
+45. BANNERS
+Admin can manage homepage promotional banners.
+Possible actions:
+View Banners
+Add Banner
+Edit Banner
+Remove / Disable Banner
+Set Active / Inactive
+The banner system should be dynamic.
+46. OFFERS
+Admin should be able to manage promotional offers.
+Offers must be editable rather than hardcoded.
+Possible data:
+Offer Title
+Description
+Image
+Status
+Start Date
+End Date
+Exact promotional logic can be expanded later if the client requests more complex discounts.
+47. NOTIFICATIONS
+V1 notification system is intentionally simple.
+Admin notification
+When customer submits a request:
+New Request Received
+Request ID
+Customer
+Total
+Customer notification
+When admin accepts/updates the request:
+Request ID
+Updated Status
+No large notification ecosystem is required for V1.
+48. CONTACT & SOCIAL
+The website should expose:
+Mobile Number
+Email
+Location
+Map
+WhatsApp
+Facebook
+Instagram
+YouTube
+The client specifically wants the location/map to have strong visual prominence rather than making email the primary focus.
+The landing-page design reference also includes phone, email, address and social/contact areas. 
+49. COMMUNICATION
+Customer should have easy access to:
+Call Kanna
+WhatsApp Kanna
+View Location
+Admin can also access customer communication actions from the request details.
+50. LANDING PAGE
+The landing page is the primary brand presentation surface.
+It should communicate:
+Kanna Fire Works
+Sivakasi identity
+Premium quality
+Product range
+Trust
+Business story
+Why Kanna
+Featured Products
+Contact
+Important latest design decision
+The earlier Krishna journey concept is not part of the final V1 landing page direction.
+The Krishna visual language should now be used more subtly to support the brand rather than making Krishna's story the primary content narrative.
+Use:
+Premium Krishna imagery where approved 
+Subtle Krishna line art 
+Decorative cultural motifs 
+Brand-supporting visuals 
+Do not turn the entire landing page into a Krishna-story website.
+51. LANDING PAGE STRUCTURE
+Final content should follow the approved design direction and latest client feedback.
+High-level:
+Header
+ ↓
+Hero
+ ↓
+Brand / Why Kanna
+ ↓
+Featured Products
+ ↓
+Product Categories / Discovery support where applicable
+ ↓
+Why Choose Kanna
+ ↓
+Contact / Location
+ ↓
+Final CTA
+ ↓
+Footer
+The approved landing-page references contain brand introduction, featured products, Why Choose Kanna, CTA and footer structures. 
+52. NAVIGATION
+Customer public navigation
+The final navigation should expose the primary customer destinations decided during UX work.
+The exact visual implementation must follow the approved UI reference.
+Logged-in customer navigation
+After login, the experience should become more product/request focused.
+The main focus should be:
+Products
+Requests
+Account
+rather than forcing the customer through marketing-oriented navigation.
+53. ADMIN NAVIGATION
+Admin uses a sidebar navigation.
+Primary sections:
+Dashboard
+Products
+Requests
+Customers
+Inventory
+Settings
+Logout
+The approved admin UI uses this sidebar-based structure. 
+54. CUSTOMER SHOPPING EXPERIENCE
+The customer experience should minimize clicks.
+Primary flow:
+Landing
+   ↓
+Products
+   ↓
+Search / Filter / Sort
+   ↓
+Product Details
+   ↓
+Add to Request
+   ↓
+Request List
+   ↓
+Edit / Review
+   ↓
+Minimum Value Check
+   ↓
+Submit Request
+   ↓
+Request ID
+   ↓
+My Requests
+55. UI/UX REQUIREMENTS
+The approved UI is the visual source of truth for implementation.
+Development must preserve:
+Layout 
+Information hierarchy 
+Component structure 
+Navigation 
+Spacing 
+Typography 
+Card treatment 
+Button treatment 
+Visual hierarchy 
+Product presentation 
+Admin structure 
+The design reference establishes a premium navy/orange/cream visual system, rounded components, product cards, admin tables and Krishna-inspired line-art elements. 
+56. UI FIDELITY RULE
+Before implementing any screen:
+Approved UI Screen
+        ↓
+Study layout
+        ↓
+Identify components
+        ↓
+Implement
+        ↓
+Compare against design
+        ↓
+Fix differences
+        ↓
+Approve
+AI/development tools must not redesign the screen independently.
+The implementation may adapt for responsiveness, accessibility and real data, but the approved design intent must remain intact.
+57. RESPONSIVE DESIGN
+The platform should support:
+Desktop
+Tablet
+Mobile
+Responsive adaptation must preserve the intended hierarchy rather than simply shrinking desktop elements.
+58. ADMIN CONTENT CONTROL
+The admin should be able to update website-controlled content without developer intervention where supported by the approved settings architecture.
+Examples:
+Banners
+Offers
+Contact Details
+Social Links
+Website information
+Minimum Request Value
+59. BUSINESS RULES — MASTER LIST
+These rules are critical and must not be violated.
+BR-001
+This is not an online payment platform.
+BR-002
+Customers submit product requests.
+BR-003
+Actual purchase confirmation happens offline.
+BR-004
+Minimum request value defaults to ₹3,000.
+BR-005
+Minimum request value must be configurable by Admin.
+BR-006
+Product prices must be editable by Admin.
+BR-007
+Product images support multiple images.
+BR-008
+Product images are editable by Admin.
+BR-009
+Customer can edit request quantities before submission.
+BR-010
+Customer can remove items before submission.
+BR-011
+Every submitted request gets a unique Request ID.
+BR-012
+New Request does not reduce inventory.
+BR-013
+Under Review does not reduce inventory.
+BR-014
+Accepted reduces inventory.
+BR-015
+Completed does not reduce inventory again.
+BR-016
+Cancelled after Accepted restores previously deducted stock.
+BR-017
+Cancelled before Accepted does not change inventory.
+BR-018
+Admin manually verifies requests.
+BR-019
+Admin contacts customer manually.
+BR-020
+Phone and WhatsApp communication must be available.
+BR-021
+Customer sees request status.
+BR-022
+Admin sees new-request notifications.
+BR-023
+Customer sees request-status/acceptance notifications.
+BR-024
+Admin uses username/password authentication.
+BR-025
+Customer uses mobile/password or Google login.
+BR-026
+No OTP authentication in V1.
+BR-027
+Customer address is stored as a full address.
+BR-028
+Categories should remain manageable/dynamic.
+BR-029
+Product data can be manually added through Admin.
+BR-030
+Business-critical values must not be hardcoded.
+60. SECURITY REQUIREMENTS
+The application must:
+Hash passwords securely 
+Never store plaintext passwords 
+Protect admin routes 
+Validate user permissions server-side 
+Validate incoming data 
+Protect API endpoints 
+Secure sessions 
+Validate uploaded files 
+Restrict unauthorized product modifications 
+Prevent unauthorized inventory modifications 
+Prevent customer access to other customers' requests 
+61. DATA OWNERSHIP
+Business data should belong to the Kanna application.
+Core business data:
+Users
+Products
+Product Images
+Requests
+Request Items
+Inventory
+Settings
+Notifications
+should be managed through the application's own database/storage architecture.
+62. TECHNICAL DIRECTION
+The PRD does not define implementation details exhaustively, but the approved technology direction is:
+Frontend
+Next.js
+React
+TypeScript
+Tailwind CSS
+shadcn/ui
+Backend
+Next.js API Routes / Server Actions
+Database
+PostgreSQL
+ORM
+Prisma
+Validation
+Zod
+Authentication
+Mobile + Password
+Google OAuth
+Admin Username + Password
+Storage
+Self-managed/server storage
+Version Control
+Git + GitHub
+63. EXTERNAL SERVICE CONSTRAINTS
+V1 deliberately avoids unnecessary external services.
+No Supabase
+No Firebase
+No OTP/SMS provider
+No Razorpay
+No Stripe
+No online payment gateway
+Google OAuth is the exception because it is a confirmed customer authentication method.
+64. DOMAIN
+The client has already purchased:
+kannanpyropark.in
+The final application will be deployed to the client's domain.
+Domain ownership is therefore not a development task.
+Hosting/server and production PostgreSQL configuration will be decided during deployment.
+65. CONTENT MANAGEMENT
+The client may not have finalized all product/category/content information at the beginning.
+Therefore the platform must be designed to support:
+Manual product creation
+Manual product editing
+Manual image upload
+Manual category assignment
+Manual price update
+Manual stock update
+Manual website content updates
+The application should not assume the currently known product catalogue is permanent.
+66. FUTURE SCOPE
+Potential V2 features:
+OTP authentication
+SMS notifications
+WhatsApp automation
+Advanced offers/discount engine
+Online payment if legally/business-wise permitted
+Advanced analytics
+Delivery tracking
+Customer reviews
+Wishlist
+Advanced customer segmentation
+Bulk product upload
+Import/export
+Advanced inventory management
+These are not V1 requirements.
+67. SUCCESS CRITERIA
+The V1 is successful when:
+Customer
+A customer can:
+Open website
+ ↓
+Understand Kanna
+ ↓
+Browse products
+ ↓
+Search/filter/sort
+ ↓
+Open product
+ ↓
+View product details/images
+ ↓
+Select quantity
+ ↓
+Add to Request
+ ↓
+Edit request
+ ↓
+Meet minimum value
+ ↓
+Submit request
+ ↓
+Receive Request ID
+ ↓
+Track status
+without unnecessary friction.
+Admin
+The business owner can:
+Login
+ ↓
+See requests
+ ↓
+Review request
+ ↓
+Contact customer
+ ↓
+Accept / Cancel
+ ↓
+Inventory updates correctly
+ ↓
+Update status
+ ↓
+Customer sees status
+And can independently:
+Add product
+Edit product
+Delete product
+Update price
+Update stock
+Manage images
+Manage website controls
+68. UI IMPLEMENTATION ACCEPTANCE
+A screen is not considered complete simply because:
+“The code works.”
+It is complete only when:
+FUNCTIONAL
+     +
+RESPONSIVE
+     +
+DATA CONNECTED
+     +
+SECURE
+     +
+VISUALLY MATCHES APPROVED UI
+The approved UI reference must be checked before marking each screen complete.
+69. AI DEVELOPMENT RULE
+Since development will use Google Antigravity, AI must treat this PRD as project context.
+AI must:
+Read relevant requirements
+        ↓
+Check approved UI screen
+        ↓
+Check technical constraints
+        ↓
+Check application flow
+        ↓
+Implement
+        ↓
+Test
+AI must not invent business rules where the PRD is silent.
+If something is genuinely unspecified, it must be marked as:
+OPEN / DEFERRED
+rather than guessed.
+70. OPEN / DEFERRED ITEMS
+These do not block development but will be finalized during implementation/deployment:
+1. Production hosting provider
+2. Production PostgreSQL hosting
+3. Exact Google OAuth configuration
+4. Production image-storage configuration
+5. Exact final request-status UI labels if design changes
+6. Final product/category data
+7. Final business contact details
+8. Final social media URLs
+9. Final website content/copy
+10. Production environment configuration
+These should not be invented by AI.
+71. FINAL PRODUCT MODEL
+The entire Kanna V1 business model can be represented as:
+                    KANNA FIRE WORKS
+                           │
+                ┌──────────┴──────────┐
+                ↓                     ↓
+           CUSTOMER                ADMIN
+                │                     │
+                ↓                     ↓
+           Discover              Manage
+                │                     │
+                ↓                     ↓
+           Products              Products
+                │                     │
+                ↓                     ↓
+         Product Details          Inventory
+                │                     │
+                ↓                     ↓
+        Add to Request            Requests
+                │                     │
+                ↓                     ↓
+         Review Request          Verify Request
+                │                     │
+                ↓                     ↓
+        ₹3,000+ Check            Contact Customer
+                │                     │
+                ↓                     ↓
+         Submit Request           Accept / Cancel
+                │                     │
+                ↓                     ↓
+          Request ID              Stock Update
+                │                     │
+                └──────────┬──────────┘
+                           ↓
+                     Request Status
+                           ↓
+                     Offline Purchase
+🔒 PRD V1.0 — FINAL STATUS
+Area
+Status
+Business model
+🟢 Locked
+Customer requirements
+🟢 Locked
+Admin requirements
+🟢 Locked
+Authentication
+🟢 Locked
+Product system
+🟢 Locked
+Request system
+🟢 Locked
+₹3,000 minimum
+🟢 Locked
+Inventory logic
+🟢 Locked
+Request statuses
+🟢 Locked
+Notifications
+🟢 Locked
+Communication
+🟢 Locked
+UI direction
+🟢 Approved
+Domain
+🟢 Available
+Product data
+🟡 Can be added later
+Hosting
+🟡 Deployment phase
+Production DB
+🟡 Deployment phase
+Final content
+🟡 Client can update later
+PRD conclusion
+Kanna Fire Works V1 is a product discovery + request management platform, not a payment-enabled online fireworks store.
+The system's core loop is:
+DISCOVER
+   ↓
+UNDERSTAND
+   ↓
+SELECT
+   ↓
+REQUEST
+   ↓
+ADMIN REVIEW
+   ↓
+CUSTOMER CONTACT
+   ↓
+ACCEPT
+   ↓
+INVENTORY UPDATE
+   ↓
+OFFLINE PURCHASE

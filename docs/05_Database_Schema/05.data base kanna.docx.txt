@@ -1,0 +1,847 @@
+05 — DATABASE SCHEMA
+Kanna Fire Works — V1.0
+This document defines exactly what data our application stores, how tables connect, what each field means, and which data controls which UI/functionality.
+The goal is simple:
+Antigravity should not invent the database structure while coding. It should follow this document.
+1. DATABASE OBJECTIVE
+The database needs to support:
+Customer accounts
+Admin accounts
+Products
+Product categories
+Multiple product images
+Product pricing
+Inventory
+Customer requests
+Request items
+Request status history
+Notifications
+Website banners
+Offers
+Contact information
+Social media links
+Application settings
+The database must be dynamic.
+Nothing important such as product names, prices, stock, minimum request amount, contact information, banners, etc. should be hardcoded into the frontend.
+2. DATABASE ARCHITECTURE
+For V1, use a relational SQL database.
+Recommended structure:
+SQL DATABASE
+│
+├── users
+├── admin_users
+│
+├── categories
+├── products
+├── product_images
+│
+├── requests
+├── request_items
+├── request_status_history
+│
+├── notifications
+│
+├── banners
+├── offers
+│
+├── site_settings
+├── contact_details
+└── social_links
+3. ENTITY RELATIONSHIP OVERVIEW
+USER
+ │
+ │ 1:N
+ ▼
+REQUEST
+ │
+ │ 1:N
+ ▼
+REQUEST_ITEM
+ │
+ │ N:1
+ ▼
+PRODUCT
+ │
+ │ 1:N
+ ▼
+PRODUCT_IMAGE
+Request status:
+REQUEST
+   │
+   │ 1:N
+   ▼
+REQUEST_STATUS_HISTORY
+Notifications:
+USER ──────────► NOTIFICATIONS
+Product classification:
+CATEGORY
+   │
+   │ 1:N
+   ▼
+PRODUCT
+4. users
+Stores customer accounts.
+Purpose
+Customer authentication and profile information.
+Field
+Type
+Purpose
+id
+UUID / BIGINT
+Primary key
+name
+VARCHAR
+Customer name
+mobile_number
+VARCHAR
+Customer mobile number
+email
+VARCHAR nullable
+Google login email if available
+password_hash
+VARCHAR nullable
+Hashed password
+address
+TEXT
+Full customer address
+google_id
+VARCHAR nullable
+Google account identifier
+auth_provider
+VARCHAR
+password / google
+is_active
+BOOLEAN
+Account status
+created_at
+TIMESTAMP
+Registration time
+updated_at
+TIMESTAMP
+Last update
+Important
+Never store:
+password
+as plain text.
+Store only:
+password_hash
+5. admin_users
+Admin authentication must remain completely separate.
+Field
+Type
+id
+UUID / BIGINT
+username
+VARCHAR UNIQUE
+password_hash
+VARCHAR
+is_active
+BOOLEAN
+created_at
+TIMESTAMP
+updated_at
+TIMESTAMP
+Admin login:
+Username
++
+Password
+No Google authentication for admin.
+6. categories
+Even though we removed the separate customer-facing Categories page, categories are still required internally for product organization.
+Field
+Type
+id
+UUID / BIGINT
+name
+VARCHAR
+slug
+VARCHAR UNIQUE
+description
+TEXT nullable
+is_active
+BOOLEAN
+created_at
+TIMESTAMP
+updated_at
+TIMESTAMP
+Important distinction
+Category ≠ Categories Page
+We removed the separate Categories navigation/page.
+But the database still needs categories because products need logical classification and admin needs to manage them.
+7. products
+This is the primary product table.
+Field
+Type
+Purpose
+id
+UUID / BIGINT
+Primary key
+category_id
+FK
+Category
+name
+VARCHAR
+Product name
+slug
+VARCHAR UNIQUE
+URL-friendly identifier
+description
+TEXT
+Product description
+price
+DECIMAL
+Current product price
+stock_quantity
+INTEGER
+Current stock
+is_active
+BOOLEAN
+Product visibility
+is_featured
+BOOLEAN
+Featured product
+created_at
+TIMESTAMP
+Created date
+updated_at
+TIMESTAMP
+Last updated
+8. PRICE RULE
+Never do this:
+Frontend:
+Rocket Classic = ₹450
+Instead:
+Database
+   ↓
+products.price
+   ↓
+API
+   ↓
+Products UI
+Therefore:
+Admin changes price
+       ↓
+Database updated
+       ↓
+Customer automatically sees updated price
+This supports seasonal pricing.
+9. product_images
+Because we decided every product can have multiple images.
+Field
+Type
+id
+UUID / BIGINT
+product_id
+FK
+image_url
+TEXT
+alt_text
+VARCHAR nullable
+display_order
+INTEGER
+is_primary
+BOOLEAN
+created_at
+TIMESTAMP
+Relationship:
+Product
+   │
+   ├── Image 1
+   ├── Image 2
+   ├── Image 3
+   └── Image 4
+This supports the four-angle product gallery from our design.
+10. PRODUCT IMAGE MANAGEMENT
+Admin must be able to:
+Upload
+Delete
+Replace
+Reorder
+Set Primary
+The frontend should never assume:
+image1
+image2
+image3
+image4
+Instead:
+GET product
+   ↓
+GET associated product_images
+   ↓
+Render dynamically
+11. requests
+This represents a customer's submitted product request.
+Field
+Type
+Purpose
+id
+UUID / BIGINT
+Internal primary key
+request_id
+VARCHAR UNIQUE
+Public request ID
+user_id
+FK
+Customer
+status
+VARCHAR / ENUM
+Current request status
+estimated_total
+DECIMAL
+Submitted estimated value
+customer_note
+TEXT nullable
+Optional note
+created_at
+TIMESTAMP
+Submission date
+updated_at
+TIMESTAMP
+Last update
+confirmed_at
+TIMESTAMP nullable
+Confirmation time
+completed_at
+TIMESTAMP nullable
+Completion time
+cancelled_at
+TIMESTAMP nullable
+Cancellation time
+12. REQUEST ID
+The customer should see something like:
+#KPP1025
+Internally we can have:
+id = UUID
+and separately:
+request_id = KPP1025
+This is better than exposing database IDs.
+13. REQUEST STATUS
+Allowed statuses:
+REQUEST_RECEIVED
+IN_DISCUSSION
+CONFIRMED
+COMPLETED
+CANCELLED
+UI labels:
+Request Received
+In Discussion
+Confirmed
+Completed
+Cancelled
+Do not create random additional statuses without updating the specification.
+14. request_items
+Stores the products belonging to a request.
+Field
+Type
+id
+UUID / BIGINT
+request_id
+FK
+product_id
+FK
+product_name_snapshot
+VARCHAR
+unit_price_snapshot
+DECIMAL
+quantity
+INTEGER
+subtotal
+DECIMAL
+created_at
+TIMESTAMP
+15. WHY SNAPSHOTS ARE REQUIRED
+This is very important.
+Suppose customer requests:
+Product:
+Rocket Classic
+Price:
+₹500
+Quantity:
+4
+Request total:
+₹2,000
+Later admin changes product price:
+₹500 → ₹650
+The historical request should not suddenly become ₹2,600.
+Therefore store:
+product_name_snapshot
+unit_price_snapshot
+quantity
+subtotal
+inside request_items.
+16. REQUEST TOTAL
+For each request:
+subtotal =
+unit_price_snapshot × quantity
+Then:
+estimated_total =
+SUM(all request item subtotals)
+The backend should calculate this.
+Do not trust a total sent by the browser.
+17. MINIMUM REQUEST AMOUNT
+This should not be stored separately for every request.
+Instead use:
+site_settings
+Example:
+minimum_request_amount = 3000
+Default:
+₹3,000
+Admin can change it later.
+18. request_status_history
+This table records status changes.
+Field
+Type
+id
+UUID / BIGINT
+request_id
+FK
+old_status
+VARCHAR
+new_status
+VARCHAR
+changed_by_admin_id
+FK
+note
+TEXT nullable
+created_at
+TIMESTAMP
+Example:
+REQUEST_RECEIVED
+       ↓
+IN_DISCUSSION
+       ↓
+CONFIRMED
+       ↓
+COMPLETED
+The history remains stored.
+19. WHY STATUS HISTORY MATTERS
+Suppose admin changes:
+Request Received
+→
+In Discussion
+Later:
+In Discussion
+→
+Confirmed
+We should be able to know:
+Who changed it?
+When?
+From what?
+To what?
+This is especially useful for an actual client project.
+20. notifications
+Stores simple application notifications.
+Field
+Type
+id
+UUID / BIGINT
+user_id
+FK nullable
+admin_user_id
+FK nullable
+request_id
+FK nullable
+type
+VARCHAR
+title
+VARCHAR
+message
+TEXT
+is_read
+BOOLEAN
+created_at
+TIMESTAMP
+21. NOTIFICATION TYPES
+Admin
+NEW_REQUEST
+Customer
+REQUEST_STATUS_UPDATED
+No need to build a massive notification system for V1.
+22. banners
+Stores editable website banners.
+Field
+Type
+id
+UUID / BIGINT
+title
+VARCHAR nullable
+subtitle
+TEXT nullable
+image_url
+TEXT
+cta_text
+VARCHAR nullable
+cta_link
+VARCHAR nullable
+display_order
+INTEGER
+is_active
+BOOLEAN
+created_at
+TIMESTAMP
+updated_at
+TIMESTAMP
+23. offers
+Stores offers/promotional content.
+Field
+Type
+id
+UUID / BIGINT
+title
+VARCHAR
+description
+TEXT
+image_url
+TEXT nullable
+start_date
+DATE nullable
+end_date
+DATE nullable
+is_active
+BOOLEAN
+created_at
+TIMESTAMP
+updated_at
+TIMESTAMP
+24. contact_details
+We only need one active business contact record.
+Field
+Type
+id
+UUID / BIGINT
+phone
+VARCHAR
+email
+VARCHAR
+whatsapp_number
+VARCHAR
+full_address
+TEXT
+map_url
+TEXT
+updated_at
+TIMESTAMP
+Full address remains one field:
+7/360, Barathi Nagar,
+Valluvar Street,
+Virudhunagar,
+Tamil Nadu - 626123
+No need to unnecessarily split it into:
+street
+city
+district
+state
+pincode
+for V1.
+25. social_links
+Field
+Type
+id
+UUID / BIGINT
+platform
+VARCHAR
+url
+TEXT
+is_active
+BOOLEAN
+display_order
+INTEGER
+Supported:
+Facebook
+Instagram
+YouTube
+Can be extended later.
+26. site_settings
+This is our general configuration table.
+Field
+Type
+id
+UUID / BIGINT
+setting_key
+VARCHAR UNIQUE
+setting_value
+TEXT
+updated_at
+TIMESTAMP
+Example:
+minimum_request_amount = 3000
+currency = INR
+Later:
+maintenance_mode = false
+etc.
+27. INVENTORY DATA MODEL
+We don't need a separate complicated inventory system for V1.
+Current inventory:
+products.stock_quantity
+Example:
+Product
+Rocket Classic
+stock_quantity = 100
+28. INVENTORY UPDATE RULE
+Request submitted
+Stock = 100
+Customer requests 10
+Stock = 100
+Admin confirms
+Stock = 100
+Confirmed quantity = 10
+Stock = 90
+This must happen server-side inside a safe database transaction.
+29. INVENTORY TRANSACTION
+Conceptually:
+BEGIN TRANSACTION
+Check current stock
+IF stock >= requested quantity:
+    Reduce stock
+    Mark request CONFIRMED
+    Save status history
+COMMIT
+If something fails:
+ROLLBACK
+This prevents partial updates.
+30. CUSTOMER → REQUEST RELATIONSHIP
+users
+   │
+   │ 1
+   │
+   │ N
+   ▼
+requests
+One customer can create many requests.
+Example:
+Hari
+ ├── KPP1025
+ ├── KPP1040
+ └── KPP1087
+31. REQUEST → REQUEST ITEMS
+Request #KPP1025
+    ├── Product A × 2
+    ├── Product B × 1
+    └── Product C × 5
+One request contains many request items.
+32. PRODUCT → REQUEST ITEMS
+One product can appear in many customer requests.
+Rocket Classic
+   │
+   ├── Request #KPP1025
+   ├── Request #KPP1032
+   └── Request #KPP1090
+Therefore:
+products 1:N request_items
+33. PRODUCT → IMAGES
+products 1:N product_images
+No fixed number of images.
+34. CATEGORY → PRODUCTS
+categories 1:N products
+Again:
+Category exists as data organization, not as a separate customer-facing page.
+35. REQUEST → STATUS HISTORY
+requests 1:N request_status_history
+Example:
+#KPP1025
+10:00 — Request Received
+10:15 — In Discussion
+11:00 — Confirmed
+Next Day — Completed
+36. REQUEST → NOTIFICATIONS
+requests 1:N notifications
+This lets notifications reference the request that triggered them.
+37. CUSTOMER → NOTIFICATIONS
+users 1:N notifications
+Customer sees only their notifications.
+38. DATABASE SECURITY RULES
+Customer
+Customer can:
+Read own profile
+Update own profile
+Read own requests
+Read own request notifications
+Create requests
+Customer cannot:
+Read other customers
+Read admin data
+Modify products
+Modify prices
+Modify stock
+Change request status
+39. ADMIN DATA ACCESS
+Admin can:
+Read customers
+Read requests
+Read products
+Create products
+Edit products
+Delete/deactivate products
+Edit prices
+Edit stock
+Manage images
+Manage banners
+Manage offers
+Manage contact
+Manage social links
+Manage settings
+Update request status
+40. DELETE VS DEACTIVATE
+For products, prefer:
+is_active = false
+instead of immediately deleting records.
+Why?
+Because old requests may reference that product.
+Example:
+Product existed in 2026
+Customer requested it
+Admin later stops selling it
+The historical request should remain valid.
+Therefore:
+Active Product
+      ↓
+Deactivate
+      ↓
+Hidden from customer
+      ↓
+Historical requests remain
+41. DATABASE RELATIONSHIP MAP
+┌───────────────┐
+│     USERS     │
+└───────┬───────┘
+        │
+        │ 1:N
+        ▼
+┌───────────────┐
+│   REQUESTS    │
+└───┬───────┬───┘
+    │       │
+    │       │ 1:N
+    │       ▼
+    │  ┌───────────────────────┐
+    │  │ REQUEST_STATUS_HISTORY│
+    │  └───────────────────────┘
+    │
+    │ 1:N
+    ▼
+┌────────────────┐
+│ REQUEST_ITEMS  │
+└───────┬────────┘
+        │
+        │ N:1
+        ▼
+┌───────────────┐
+│   PRODUCTS    │
+└───────┬───────┘
+        │
+        │ 1:N
+        ▼
+┌────────────────┐
+│ PRODUCT_IMAGES │
+└────────────────┘
+┌───────────────┐
+│  CATEGORIES   │
+└───────┬───────┘
+        │ 1:N
+        ▼
+     PRODUCTS
+┌───────────────┐
+│ NOTIFICATIONS │
+└───────────────┘
+┌───────────────┐
+│    BANNERS    │
+└───────────────┘
+┌───────────────┐
+│    OFFERS     │
+└───────────────┘
+┌────────────────┐
+│ SITE_SETTINGS  │
+└────────────────┘
+┌─────────────────┐
+│ CONTACT_DETAILS │
+└─────────────────┘
+┌─────────────────┐
+│  SOCIAL_LINKS   │
+└─────────────────┘
+┌────────────────┐
+│  ADMIN_USERS   │
+└────────────────┘
+42. CRITICAL DATA RULES FOR ANTIGRAVITY
+These should be treated as hard constraints:
+1. Never store plain-text passwords.
+2. Never hardcode product prices.
+3. Never hardcode stock.
+4. Never hardcode minimum request amount.
+5. Never hardcode product images.
+6. Product images must support multiple records.
+7. Never trust client-submitted totals.
+8. Backend calculates request totals.
+9. Historical request prices use snapshots.
+10. Stock decreases only after CONFIRMED.
+11. Customer can only access their own requests.
+12. Admin authentication is separate.
+13. Product deactivation is preferred over destructive deletion.
+14. Request status changes must be recorded.
+15. Important business operations must happen server-side.
+16. Inventory confirmation must use a database transaction.
+43. DATABASE → UI CONNECTION
+This is useful for our next development phase.
+UI SCREEN
+     ↓
+API
+     ↓
+DATABASE
+Examples:
+Products UI
+Products UI
+ ↓
+GET /products
+ ↓
+products
+ + categories
+ + product_images
+Product Details
+Product Details
+ ↓
+GET /products/:id
+ ↓
+products
+ + product_images
+Request List
+Request List
+ ↓
+Frontend state
+ ↓
+Submit Request
+ ↓
+POST /requests
+ ↓
+requests
+ + request_items
+My Requests
+My Requests
+ ↓
+GET /requests/my
+ ↓
+requests
+Admin Requests
+Admin
+ ↓
+GET /admin/requests
+ ↓
+requests
+ + users
+44. V1 DATABASE SCOPE
+Core
+users
+admin_users
+categories
+products
+product_images
+requests
+request_items
+request_status_history
+notifications
+Content Management
+banners
+offers
+contact_details
+social_links
+site_settings
+This is enough for our current V1.
+We should not create unnecessary tables just because they might be useful someday.
